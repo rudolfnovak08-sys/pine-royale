@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#142419" />
+  <meta name="theme-color" content="#141e16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Pine Royale — 10-Player Forest Battle Royale</title>
+  <title>Pine Royale</title>
     <style>
 * {
   box-sizing: border-box;
@@ -17,14 +17,19 @@
   -webkit-user-select: none;
 }
 
+input {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 html,
 body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #142419;
-  color: #f8fafc;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #141e16;
+  color: #ede9dc;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   touch-action: none;
 }
 
@@ -40,7 +45,7 @@ body {
   display: none !important;
 }
 
-/* ==================== HUD ==================== */
+/* ==================== HUD (Flat Indie Woodland Style) ==================== */
 #hud {
   position: fixed;
   inset: 0;
@@ -59,65 +64,67 @@ body {
 }
 
 .stat-pill {
-  background: rgba(12, 22, 16, 0.68);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  backdrop-filter: blur(6px);
-  border-radius: 8px;
-  padding: 4px 8px;
+  background: rgba(23, 31, 24, 0.88);
+  border: 2px solid #354437;
+  border-radius: 4px;
+  padding: 3px 8px;
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  gap: 6px;
+  font-size: 11px;
+  box-shadow: 0 2px 0 rgba(10, 15, 11, 0.75);
 }
 
 .pill-label {
-  color: #94a3b8;
-  font-weight: 600;
+  color: #8fa392;
+  font-weight: 700;
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 .pill-value {
   font-weight: 800;
-  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+  color: #ede9dc;
 }
 
 .pill-value.safe {
-  color: #4ade80;
+  color: #7cc96b;
 }
 
 .pill-value.warn {
-  color: #fbbf24;
+  color: #e0b143;
 }
 
 .pill-value.danger {
-  color: #fb7185;
-  animation: pulseText 0.8s infinite alternate;
+  color: #e25c58;
+  animation: pulseText 0.7s infinite alternate;
 }
 
 @keyframes pulseText {
-  from { opacity: 0.7; }
+  from { opacity: 0.65; }
   to { opacity: 1; }
 }
 
 .hud-icon-btn {
-  background: rgba(12, 22, 16, 0.68);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  color: #e2e8f0;
-  border-radius: 8px;
-  padding: 4px 8px;
-  font-size: 11px;
-  font-weight: 700;
+  background: rgba(23, 31, 24, 0.88);
+  border: 2px solid #354437;
+  color: #d7d2c2;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition: background 0.15s, border-color 0.15s;
+  box-shadow: 0 2px 0 rgba(10, 15, 11, 0.75);
 }
 
 .hud-icon-btn:hover {
-  background: rgba(30, 48, 36, 0.9);
-  border-color: rgba(250, 204, 21, 0.5);
+  background: #273629;
+  border-color: #e0b143;
+  color: #fff;
 }
 
 /* Minimap top-right */
@@ -125,13 +132,13 @@ body {
   position: absolute;
   top: max(8px, env(safe-area-inset-top));
   right: max(8px, env(safe-area-inset-right));
-  width: 122px;
-  height: 122px;
-  border-radius: 12px;
+  width: 118px;
+  height: 118px;
+  border-radius: 5px;
   overflow: hidden;
-  border: 1.5px solid rgba(203, 213, 225, 0.28);
-  background: #172b1a;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+  border: 2px solid #3c4d3e;
+  background: #17271a;
+  box-shadow: 0 3px 0 rgba(10, 15, 11, 0.75);
 }
 
 #minimap-canvas {
@@ -146,57 +153,60 @@ body {
   left: 5px;
   font-size: 8px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(248, 250, 252, 0.68);
-  text-shadow: 0 1px 2px #000;
+  color: rgba(237, 233, 220, 0.72);
+  text-shadow: 0 1px 1px #000;
 }
 
-/* Kill feed & banners */
+/* Kill feed & clean understated alerts */
 #kill-feed {
   position: absolute;
-  top: max(136px, calc(env(safe-area-inset-top) + 128px));
+  top: max(132px, calc(env(safe-area-inset-top) + 124px));
   right: max(8px, env(safe-area-inset-right));
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 3px;
-  max-width: 210px;
+  max-width: 220px;
 }
 
 .kill-entry {
-  background: rgba(12, 20, 16, 0.66);
-  border-right: 2.5px solid #64748b;
-  padding: 3px 7px;
-  border-radius: 5px;
+  background: rgba(20, 27, 21, 0.84);
+  border-right: 3px solid #536656;
+  padding: 2px 7px;
+  border-radius: 2px;
   font-size: 10px;
-  font-weight: 600;
-  color: #e2e8f0;
+  font-weight: 700;
+  color: #d6d2c4;
   white-space: nowrap;
 }
 
 .kill-entry.highlight {
-  border-right-color: #facc15;
-  color: #fef08a;
-  background: rgba(34, 28, 12, 0.78);
+  border-right-color: #e0b143;
+  color: #f6df98;
+  background: rgba(34, 30, 19, 0.9);
 }
 
 .event-banner {
   position: absolute;
-  top: max(42px, calc(env(safe-area-inset-top) + 34px));
+  top: max(38px, calc(env(safe-area-inset-top) + 32px));
   left: 50%;
-  transform: translateX(-50%) translateY(-8px);
+  transform: translateX(-50%) translateY(-6px);
   opacity: 0;
-  background: rgba(15, 23, 20, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  padding: 5px 12px;
-  border-radius: 999px;
+  background: rgba(20, 27, 21, 0.92);
+  border: 2px solid #3d4f40;
+  border-left: 4px solid #7cc96b;
+  padding: 4px 11px;
+  border-radius: 3px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
-  transition: opacity 0.22s, transform 0.22s;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  transition: opacity 0.18s, transform 0.18s;
+  box-shadow: 0 3px 0 rgba(10, 15, 11, 0.75);
 }
 
 .event-banner.show {
@@ -205,52 +215,53 @@ body {
 }
 
 .event-banner.zone {
-  border-color: rgba(244, 63, 94, 0.65);
-  color: #fecdd3;
+  border-left-color: #e25c58;
+  color: #f7c5c3;
 }
 
 .event-banner.drop {
-  border-color: rgba(250, 204, 21, 0.65);
-  color: #fef08a;
+  border-left-color: #e0b143;
+  color: #f6df98;
 }
 
-/* Action progress bar (healing / reloading) — sleek & low */
+/* Action progress bar (healing / reloading) */
 #action-status-bar {
   position: absolute;
-  bottom: max(68px, calc(env(safe-area-inset-bottom) + 64px));
+  bottom: max(64px, calc(env(safe-area-inset-bottom) + 60px));
   left: 50%;
   transform: translateX(-50%);
-  width: 170px;
-  background: rgba(12, 22, 16, 0.78);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 8px;
-  padding: 4px 8px;
+  width: 162px;
+  background: rgba(20, 27, 21, 0.9);
+  border: 2px solid #354437;
+  border-radius: 4px;
+  padding: 4px 7px;
 }
 
 #action-status-label {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   text-align: center;
   margin-bottom: 3px;
-  color: #f8fafc;
+  color: #ede9dc;
 }
 
 .action-track {
   width: 100%;
   height: 4px;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
+  background: #0f1610;
+  border-radius: 2px;
   overflow: hidden;
 }
 
 #action-status-fill {
   height: 100%;
   width: 0%;
-  border-radius: 999px;
   transition: width 0.05s linear;
 }
 
-/* Bottom Loadout & Health Dock — compact and hugging the bottom edge */
+/* Bottom Loadout & Health Dock — compact & tucked right at bottom */
 .hud-bottom {
   position: absolute;
   bottom: max(6px, env(safe-area-inset-bottom));
@@ -265,20 +276,20 @@ body {
 }
 
 .hp-wrap {
-  width: 210px;
+  width: 214px;
   height: 14px;
-  background: rgba(12, 22, 16, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  border-radius: 999px;
+  background: #141c15;
+  border: 2px solid #354437;
+  border-radius: 3px;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 2px 0 rgba(10, 15, 11, 0.75);
 }
 
 #hp-bar-fill {
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, #22c55e, #4ade80);
+  background: #5ca64b;
   transition: width 0.1s ease-out;
 }
 
@@ -288,108 +299,112 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.95);
 }
 
 .loadout-row {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .weapon-slot {
   position: relative;
-  min-width: 62px;
-  padding: 4px 8px;
-  border-radius: 9px;
-  background: rgba(12, 22, 16, 0.72);
-  border: 1.5px solid rgba(148, 163, 184, 0.24);
-  color: #f8fafc;
+  min-width: 60px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: rgba(23, 31, 24, 0.88);
+  border: 2px solid #354437;
+  color: #ede9dc;
   cursor: pointer;
   text-align: left;
-  transition: transform 0.1s, border-color 0.12s, background 0.12s;
-  backdrop-filter: blur(5px);
+  box-shadow: 0 2px 0 rgba(10, 15, 11, 0.75);
 }
 
 .weapon-slot.active {
-  border-color: #facc15;
-  background: rgba(36, 48, 28, 0.88);
+  border-color: #e0b143;
+  background: #293629;
   transform: translateY(-1px);
-  box-shadow: 0 0 0 1.5px rgba(250, 204, 21, 0.2);
 }
 
 .weapon-slot.empty {
-  opacity: 0.4;
+  opacity: 0.42;
   cursor: default;
 }
 
 .slot-key {
   position: absolute;
-  top: 3px;
-  right: 5px;
+  top: 2px;
+  right: 4px;
   font-size: 9px;
   font-weight: 800;
-  color: #94a3b8;
+  color: #7c917f;
 }
 
 .slot-name {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
-  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
 }
 
 .slot-ammo {
   font-size: 10px;
   font-weight: 700;
-  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+  color: #b7c3b8;
   line-height: 1.15;
 }
 
 .action-btn {
   position: relative;
-  min-width: 50px;
+  min-width: 48px;
   padding: 4px 7px;
-  border-radius: 9px;
-  background: rgba(12, 22, 16, 0.72);
-  border: 1.5px solid rgba(74, 222, 128, 0.4);
-  color: #f8fafc;
+  border-radius: 4px;
+  background: rgba(23, 31, 24, 0.88);
+  border: 2px solid #487344;
+  color: #ede9dc;
   cursor: pointer;
   text-align: center;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
-  line-height: 1.15;
-  backdrop-filter: blur(5px);
+  text-transform: uppercase;
+  line-height: 1.2;
+  box-shadow: 0 2px 0 rgba(10, 15, 11, 0.75);
 }
 
 .action-btn.reload {
-  border-color: rgba(250, 204, 21, 0.4);
+  border-color: #8c7538;
 }
 
 .action-btn.pickup {
-  border-color: #38bdf8;
-  background: rgba(14, 52, 74, 0.88);
-  animation: pulseBtn 0.9s infinite alternate;
-}
-
-@keyframes pulseBtn {
-  from { transform: scale(1); }
-  to { transform: scale(1.03); }
+  border-color: #5ca7c7;
+  background: #1a333e;
 }
 
 .action-btn.disabled {
-  opacity: 0.36;
+  opacity: 0.35;
   pointer-events: none;
+}
+
+.btn-hint {
+  font-size: 9px;
+  color: #8fa392;
+  font-weight: 700;
 }
 
 .badge-count {
   display: inline-block;
-  background: #22c55e;
-  color: #052e16;
+  background: #5ca64b;
+  color: #0e1a0c;
   font-size: 9px;
   font-weight: 900;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 0 4px;
   margin-left: 2px;
 }
@@ -405,11 +420,11 @@ body {
 .joystick-zone {
   position: absolute;
   bottom: max(12px, env(safe-area-inset-bottom));
-  width: 112px;
-  height: 112px;
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
-  background: rgba(15, 28, 20, 0.26);
-  border: 1.5px solid rgba(248, 250, 252, 0.22);
+  background: rgba(20, 28, 21, 0.3);
+  border: 2px solid rgba(237, 233, 220, 0.24);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -423,27 +438,26 @@ body {
 
 #stick-aim-zone {
   right: max(12px, env(safe-area-inset-right));
-  border-color: rgba(250, 204, 21, 0.38);
+  border-color: rgba(224, 177, 67, 0.42);
 }
 
 #stick-aim-zone.firing {
-  border-color: #ef4444;
-  background: rgba(239, 68, 68, 0.18);
+  border-color: #e25c58;
+  background: rgba(226, 92, 88, 0.16);
 }
 
 .joystick-thumb {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: rgba(248, 250, 252, 0.42);
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+  background: rgba(237, 233, 220, 0.44);
+  border: 2px solid rgba(237, 233, 220, 0.78);
   pointer-events: none;
 }
 
 #stick-aim-thumb {
-  background: rgba(250, 204, 21, 0.48);
-  border-color: #fef08a;
+  background: rgba(224, 177, 67, 0.5);
+  border-color: #f6df98;
 }
 
 .stick-caption {
@@ -453,26 +467,26 @@ body {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(248, 250, 252, 0.55);
+  color: rgba(237, 233, 220, 0.52);
   pointer-events: none;
 }
 
-/* ==================== SPECTATE BANNER ==================== */
+/* ==================== SPECTATE BAR ==================== */
 #spectate-banner {
   position: fixed;
-  top: max(62px, calc(env(safe-area-inset-top) + 52px));
+  top: max(46px, calc(env(safe-area-inset-top) + 40px));
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(15, 23, 20, 0.9);
-  border: 1px solid rgba(56, 189, 248, 0.5);
-  border-radius: 12px;
-  padding: 8px 14px;
+  background: rgba(20, 27, 21, 0.94);
+  border: 2px solid #4d6b52;
+  border-radius: 4px;
+  padding: 6px 12px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   z-index: 15;
   pointer-events: auto;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -480,219 +494,364 @@ body {
 .overlay {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(16, 32, 22, 0.55), rgba(8, 16, 11, 0.88));
-  backdrop-filter: blur(5px);
+  background: rgba(12, 18, 13, 0.74);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 14px;
   z-index: 25;
 }
 
 .modal-card {
   width: 100%;
-  max-width: 480px;
-  background: rgba(14, 25, 19, 0.94);
-  border: 1px solid rgba(134, 239, 172, 0.25);
-  border-radius: 20px;
-  padding: 26px 24px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  max-width: 430px;
+  background: #1b241c;
+  border: 2px solid #3c4d3e;
+  border-radius: 6px;
+  padding: 20px 18px 18px;
+  box-shadow: 0 8px 0 #0c120d;
   text-align: center;
+  max-height: 94vh;
+  overflow-y: auto;
 }
 
 .map-chip {
   display: inline-block;
-  background: rgba(34, 197, 94, 0.16);
-  border: 1px solid rgba(74, 222, 128, 0.4);
-  color: #86efac;
-  font-size: 11px;
+  color: #8fa392;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 .game-title {
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 900;
-  letter-spacing: -0.02em;
-  margin-bottom: 6px;
-  background: linear-gradient(135deg, #f8fafc 20%, #86efac 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ede9dc;
+  margin-bottom: 12px;
+  text-shadow: 0 3px 0 #0c120d;
 }
 
 .game-subtitle {
-  font-size: 14px;
-  color: #cbd5e1;
-  margin-bottom: 18px;
-  line-height: 1.45;
+  font-size: 12px;
+  color: #a6b7a8;
+  margin-bottom: 12px;
 }
 
-.control-mode-row {
+/* Solo / Friends tabs */
+.tab-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.tab-btn {
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #141c15;
+  border: 2px solid #314033;
+  color: #8fa392;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #273529;
+  border-color: #e0b143;
+  color: #ede9dc;
+}
+
+.name-row {
   display: flex;
   gap: 6px;
-  justify-content: center;
   margin-bottom: 10px;
+}
+
+.text-input {
+  flex: 1;
+  background: #121913;
+  border: 2px solid #314033;
+  border-radius: 4px;
+  padding: 7px 10px;
+  color: #ede9dc;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+
+.text-input:focus {
+  border-color: #e0b143;
+}
+
+.code-input {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  text-align: center;
+  max-width: 130px;
+  font-weight: 900;
 }
 
 .style-picker-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-bottom: 14px;
+  gap: 5px;
+  margin-bottom: 10px;
 }
 
 .style-pill {
-  padding: 6px 6px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1.5px solid rgba(148, 163, 184, 0.2);
-  color: #cbd5e1;
-  font-size: 11px;
-  font-weight: 700;
+  padding: 6px 4px;
+  border-radius: 4px;
+  background: #141c15;
+  border: 2px solid #2e3c30;
+  color: #a6b7a8;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 .style-pill .style-dot {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.6);
+  border: 2px solid rgba(237, 233, 220, 0.7);
 }
 
 .style-pill.active {
-  background: rgba(56, 189, 248, 0.16);
-  border-color: #38bdf8;
-  color: #f8fafc;
+  background: #243326;
+  border-color: #e0b143;
+  color: #ede9dc;
+}
+
+.control-mode-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 12px;
 }
 
 .mode-pill {
-  flex: 1;
-  padding: 7px 10px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  color: #cbd5e1;
-  font-size: 12px;
-  font-weight: 700;
+  padding: 6px 6px;
+  border-radius: 4px;
+  background: #141c15;
+  border: 2px solid #2e3c30;
+  color: #8fa392;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   cursor: pointer;
 }
 
 .mode-pill.active {
-  background: rgba(34, 197, 94, 0.22);
-  border-color: #4ade80;
-  color: #f8fafc;
+  background: #253628;
+  border-color: #6cb562;
+  color: #ede9dc;
 }
 
-.controls-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+.controls-strip {
+  background: #141c15;
+  border: 1px solid #2d3b2f;
+  border-radius: 4px;
+  padding: 7px 10px;
+  font-size: 11px;
+  color: #93a696;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+/* Friends Multiplayer Panel */
+.friends-panel {
+  background: #141c15;
+  border: 2px solid #2e3c30;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 12px;
   text-align: left;
-  margin-bottom: 20px;
 }
 
-.control-box {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-radius: 12px;
-  padding: 10px 12px;
-  font-size: 12px;
-  line-height: 1.5;
-  color: #cbd5e1;
+.friends-actions {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
 }
 
-.control-box strong {
-  display: block;
-  color: #f8fafc;
-  margin-bottom: 3px;
-  font-size: 12px;
+.room-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e2a20;
+  border: 2px solid #e0b143;
+  border-radius: 4px;
+  padding: 7px 10px;
+  margin-bottom: 8px;
+}
+
+.room-code-big {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: #f6df98;
+}
+
+.roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+  max-height: 112px;
+  overflow-y: auto;
+}
+
+.roster-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1a241b;
+  border: 1px solid #2e3c30;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.roster-tag {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #e0b143;
+}
+
+.bots-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: #a6b7a8;
+  margin-bottom: 8px;
+}
+
+.net-status {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8fa392;
+  min-height: 16px;
+  margin-top: 4px;
+}
+
+.net-status.error {
+  color: #e25c58;
 }
 
 .primary-btn {
   width: 100%;
-  padding: 14px 20px;
-  border: none;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  color: #052e16;
-  font-size: 16px;
+  padding: 11px 16px;
+  border: 2px solid #2e5925;
+  border-radius: 4px;
+  background: #5ca64b;
+  color: #0e1a0c;
+  font-size: 14px;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(34, 197, 94, 0.35);
-  transition: transform 0.1s, filter 0.15s;
+  box-shadow: 0 3px 0 #264a1f;
 }
 
 .primary-btn:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+  background: #6bb859;
+}
+
+.primary-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #264a1f;
+}
+
+.primary-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .secondary-btn {
-  padding: 10px 16px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  color: #f8fafc;
-  font-size: 13px;
-  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #243025;
+  border: 2px solid #3c4d3e;
+  color: #ede9dc;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
+  box-shadow: 0 2px 0 #0c120d;
+}
+
+.secondary-btn:hover {
+  border-color: #e0b143;
 }
 
 .end-title {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 900;
-  margin-bottom: 6px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
 }
 
 .end-title.victory {
-  color: #facc15;
+  color: #e0b143;
 }
 
 .end-title.defeat {
-  color: #fb7185;
+  color: #e25c58;
 }
 
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin: 18px 0 20px;
+  gap: 8px;
+  margin: 14px 0 16px;
 }
 
 .stat-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 12px;
-  padding: 10px;
+  background: #141c15;
+  border: 2px solid #2e3c30;
+  border-radius: 4px;
+  padding: 8px;
 }
 
 .stat-card-label {
-  font-size: 11px;
-  color: #94a3b8;
+  font-size: 10px;
+  color: #8fa392;
   text-transform: uppercase;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.06em;
 }
 
 .stat-card-value {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 900;
-  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+  color: #ede9dc;
   margin-top: 2px;
 }
 
 .btn-row {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .btn-row .primary-btn {
@@ -703,16 +862,15 @@ body {
   flex: 1;
 }
 
-/* Responsive tweaks for smaller mobile screens & touch layout */
-/* Keep bottom dock hugging the very bottom edge on both PC & Mobile */
+/* Responsive tweaks for smaller mobile screens */
 @media (max-width: 720px) {
   .minimap-wrap {
-    width: 88px;
-    height: 88px;
+    width: 86px;
+    height: 86px;
   }
 
   #kill-feed {
-    top: 102px;
+    top: 100px;
     max-width: 155px;
   }
 
@@ -723,27 +881,22 @@ body {
   }
 
   .joystick-zone {
-    width: 98px;
-    height: 98px;
+    width: 96px;
+    height: 96px;
     bottom: max(12px, env(safe-area-inset-bottom));
   }
 
   .joystick-thumb {
-    width: 40px;
-    height: 40px;
-  }
-
-  .controls-grid {
-    grid-template-columns: 1fr;
+    width: 38px;
+    height: 38px;
   }
 }
 
-/* Narrow portrait phones: float translucent joysticks slightly above the ultra-slim bottom dock */
 @media (max-width: 560px) {
   body.touch-mode .joystick-zone {
-    width: 94px;
-    height: 94px;
-    bottom: max(60px, calc(env(safe-area-inset-bottom) + 56px));
+    width: 92px;
+    height: 92px;
+    bottom: max(58px, calc(env(safe-area-inset-bottom) + 54px));
   }
 
   body.touch-mode .hud-bottom {
@@ -752,11 +905,12 @@ body {
   }
 
   body.touch-mode #action-status-bar {
-    bottom: max(56px, calc(env(safe-area-inset-bottom) + 52px));
+    bottom: max(54px, calc(env(safe-area-inset-bottom) + 50px));
   }
 }
 
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" async></script>
 </head>
 <body>
   <canvas id="game-canvas"></canvas>
@@ -765,7 +919,7 @@ body {
   <div id="hud" class="hidden">
     <div class="hud-top-left">
       <div class="stat-pill">
-        <span class="pill-label">Alive</span>
+        <span class="pill-label">Left</span>
         <span id="hud-alive" class="pill-value">10</span>
       </div>
       <div class="stat-pill">
@@ -776,13 +930,13 @@ body {
         <span class="pill-label">Zone</span>
         <span id="hud-zone-status" class="pill-value safe">SAFE</span>
       </div>
-      <button id="btn-control-mode" class="hud-icon-btn" title="Switch PC / Mobile Touch Controls">Auto (PC)</button>
-      <button id="btn-mute" class="hud-icon-btn" title="Mute Sound">🔊</button>
+      <button id="btn-control-mode" class="hud-icon-btn" title="Switch Controls">AUTO</button>
+      <button id="btn-mute" class="hud-icon-btn" title="Mute Sound">SFX ON</button>
     </div>
 
     <div class="minimap-wrap">
       <canvas id="minimap-canvas" width="160" height="160"></canvas>
-      <span class="minimap-tag">Whispering Pines</span>
+      <span class="minimap-tag">PINES</span>
     </div>
 
     <div id="kill-feed"></div>
@@ -790,13 +944,13 @@ body {
 
     <!-- Healing / Reload progress bar -->
     <div id="action-status-bar" class="hidden">
-      <div id="action-status-label">Reloading...</div>
+      <div id="action-status-label">Reloading</div>
       <div class="action-track">
         <div id="action-status-fill"></div>
       </div>
     </div>
 
-    <!-- Health & Weapon Slots -->
+    <!-- Compact Bottom Health & Loadout Dock -->
     <div class="hud-bottom">
       <div class="hp-wrap">
         <div id="hp-bar-fill"></div>
@@ -818,8 +972,8 @@ body {
 
         <button id="slot-primary" class="weapon-slot empty" type="button">
           <span class="slot-key">3</span>
-          <div id="slot-primary-name" class="slot-name">Drop Slot</div>
-          <div id="slot-primary-ammo" class="slot-ammo">—</div>
+          <div id="slot-primary-name" class="slot-name">Empty</div>
+          <div id="slot-primary-ammo" class="slot-ammo">--</div>
         </button>
 
         <button id="btn-heal" class="action-btn disabled" type="button" title="Use Heal (E)">
@@ -827,23 +981,23 @@ body {
             <span id="heal-item-name">Heal</span>
             <span id="heal-count-badge" class="badge-count">0</span>
           </div>
-          <div style="font-size:10px;color:#86efac;">[E]</div>
+          <div class="btn-hint">E</div>
         </button>
 
         <button id="btn-reload" class="action-btn reload disabled" type="button" title="Reload (R)">
           <div>Reload</div>
-          <div style="font-size:10px;color:#fde047;">[R]</div>
+          <div class="btn-hint">R</div>
         </button>
 
         <button id="btn-pickup" class="action-btn pickup hidden" type="button" title="Swap Weapon (F)">
           <div id="pickup-label">Swap</div>
-          <div style="font-size:10px;color:#bae6fd;">[F]</div>
+          <div class="btn-hint">F</div>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Mobile Dual-Joystick Overlay (Auto on touch devices or toggleable anytime) -->
+  <!-- Mobile Dual-Joystick Overlay -->
   <div id="mobile-controls" class="hidden">
     <div id="stick-move-zone" class="joystick-zone">
       <div id="stick-move-thumb" class="joystick-thumb"></div>
@@ -852,29 +1006,29 @@ body {
 
     <div id="stick-aim-zone" class="joystick-zone">
       <div id="stick-aim-thumb" class="joystick-thumb"></div>
-      <span class="stick-caption">Aim &amp; Fire</span>
+      <span class="stick-caption">Aim / Fire</span>
     </div>
   </div>
 
   <!-- Spectate Top Bar -->
   <div id="spectate-banner" class="hidden">
-    <span>👁️ Spectating: <strong id="spectate-name">—</strong></span>
-    <button id="btn-spectate-restart" class="secondary-btn" type="button">Play Again</button>
+    <span>WATCHING: <strong id="spectate-name">--</strong></span>
+    <button id="btn-spectate-restart" class="secondary-btn" type="button">Lobby</button>
   </div>
 
   <!-- Start Lobby Modal -->
   <div id="lobby-overlay" class="overlay">
     <div class="modal-card">
-      <span class="map-chip">Map 1 • Whispering Pines Forest</span>
+      <span class="map-chip">Map 01 / Whispering Pines</span>
       <h1 class="game-title">PINE ROYALE</h1>
-      <p class="game-subtitle">
-        10-player top-down forest battle royale. Spawn with a Pistol &amp; Knife, fight over scarce supply drops, and outlive a storm that shrinks every time someone falls.
-      </p>
 
-      <div class="control-mode-row">
-        <button class="mode-pill active" data-control-mode="auto" type="button">Auto Controls</button>
-        <button class="mode-pill" data-control-mode="pc" type="button">PC (WASD + Mouse)</button>
-        <button class="mode-pill" data-control-mode="touch" type="button">Mobile Joysticks</button>
+      <div class="tab-row">
+        <button id="tab-solo" class="tab-btn active" type="button">Solo</button>
+        <button id="tab-friends" class="tab-btn" type="button">Play With Friends</button>
+      </div>
+
+      <div class="name-row">
+        <input id="input-name" class="text-input" type="text" maxlength="14" placeholder="Your name" value="Ranger" />
       </div>
 
       <div class="style-picker-row">
@@ -896,55 +1050,88 @@ body {
         </button>
       </div>
 
-      <div class="controls-grid">
-        <div class="control-box">
-          <strong>🖥️ PC Controls</strong>
-          WASD / Arrows — Move<br />
-          Mouse + Click — Aim &amp; Shoot<br />
-          1 / 2 / 3 / Q — Weapons<br />
-          R Reload • E Heal • F Swap
-        </div>
-        <div class="control-box">
-          <strong>📱 Mobile Controls</strong>
-          Left Stick — Move<br />
-          Right Stick — Aim &amp; Fire<br />
-          Tap Slots — Switch Weapons<br />
-          Tap Heal / Reload / Swap
-        </div>
+      <div class="control-mode-row">
+        <button class="mode-pill active" data-control-mode="auto" type="button">Auto</button>
+        <button class="mode-pill" data-control-mode="pc" type="button">PC</button>
+        <button class="mode-pill" data-control-mode="touch" type="button">Touch</button>
       </div>
 
-      <button id="btn-deploy" class="primary-btn" type="button">Deploy (10 Players)</button>
+      <!-- Solo Panel -->
+      <div id="panel-solo">
+        <div class="controls-strip">
+          PC: WASD Move · Click Shoot · 1-3 Weapons · R Reload · E Heal · F Swap<br />
+          Mobile: Left Stick Move · Right Stick Aim &amp; Fire
+        </div>
+        <button id="btn-deploy" class="primary-btn" type="button">Play (10 Players)</button>
+      </div>
+
+      <!-- Friends Multiplayer Panel -->
+      <div id="panel-friends" class="hidden">
+        <div class="friends-panel">
+          <div id="friends-setup">
+            <div class="friends-actions">
+              <button id="btn-host-room" class="secondary-btn" type="button" style="flex:1;">Host Room</button>
+              <input id="input-room-code" class="text-input code-input" type="text" maxlength="4" placeholder="CODE" />
+              <button id="btn-join-room" class="secondary-btn" type="button">Join</button>
+            </div>
+          </div>
+
+          <div id="friends-room" class="hidden">
+            <div class="room-banner">
+              <div>
+                <div style="font-size:9px;color:#8fa392;font-weight:800;text-transform:uppercase;">Room Code</div>
+                <div id="room-code-display" class="room-code-big">----</div>
+              </div>
+              <div style="display:flex;gap:5px;">
+                <button id="btn-copy-link" class="secondary-btn" type="button">Copy Link</button>
+                <button id="btn-leave-room" class="secondary-btn" type="button">Leave</button>
+              </div>
+            </div>
+
+            <div id="roster-list" class="roster-list"></div>
+
+            <div id="host-bots-row" class="bots-toggle-row">
+              <span>Fill empty slots with bots (up to 10)</span>
+              <input id="chk-fill-bots" type="checkbox" checked />
+            </div>
+
+            <button id="btn-start-friends" class="primary-btn" type="button">Start Match</button>
+          </div>
+
+          <div id="net-status" class="net-status"></div>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- Post-Match Summary Modal -->
   <div id="gameover-overlay" class="overlay hidden">
     <div class="modal-card">
-      <h2 id="end-title" class="end-title victory">VICTORY ROYALE</h2>
-      <p id="end-subtitle" class="game-subtitle">Last survivor standing!</p>
+      <h2 id="end-title" class="end-title victory">VICTORY</h2>
+      <p id="end-subtitle" class="game-subtitle">Last survivor standing</p>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-card-label">Placement</div>
+          <div class="stat-card-label">Rank</div>
           <div id="stat-place" class="stat-card-value">#1</div>
         </div>
         <div class="stat-card">
-          <div class="stat-card-label">Eliminations</div>
+          <div class="stat-card-label">Kills</div>
           <div id="stat-kills" class="stat-card-value">0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-card-label">Damage Dealt</div>
+          <div class="stat-card-label">Damage</div>
           <div id="stat-damage" class="stat-card-value">0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-card-label">Survived</div>
+          <div class="stat-card-label">Time</div>
           <div id="stat-time" class="stat-card-value">0:00</div>
         </div>
       </div>
 
       <div class="btn-row">
         <button id="btn-play-again" class="primary-btn" type="button">Play Again</button>
-        <button id="btn-spectate" class="secondary-btn" type="button">Spectate</button>
+        <button id="btn-spectate" class="secondary-btn" type="button">Watch</button>
       </div>
     </div>
   </div>
@@ -966,18 +1153,21 @@ const WEAPONS = {
     shortName: 'Pistol',
     slot: 'pistol',
     tier: 1,
-    color: '#94a3b8',
+    color: '#d6d3c4',
     type: 'ranged',
-    damage: 18,
-    fireRate: 0.4,
+    damage: 13,
+    fireRate: 0.44,
     magSize: 12,
-    reloadTime: 1.3,
-    projectileSpeed: 790,
-    range: 520,
-    spread: 0.04,
+    reloadTime: 1.35,
+    projectileSpeed: 680,
+    range: 350,
+    spread: 0.045,
     pellets: 1,
+    bulletWidth: 3.0,
+    bulletLen: 10,
+    bulletStyle: 'slug',
     moveMult: 1.0,
-    barrelLen: 24,
+    barrelLen: 23,
     sound: 'pistol',
     auto: false,
   },
@@ -987,15 +1177,15 @@ const WEAPONS = {
     shortName: 'Knife',
     slot: 'knife',
     tier: 1,
-    color: '#cbd5e1',
+    color: '#e2e8f0',
     type: 'melee',
-    damage: 38,
-    fireRate: 0.42,
+    damage: 34,
+    fireRate: 0.38,
     magSize: Infinity,
     reloadTime: 0,
-    range: 58,
-    arc: 1.45,
-    moveMult: 1.1,
+    range: 62,
+    arc: 1.5,
+    moveMult: 1.12,
     barrelLen: 20,
     sound: 'knife',
     auto: true,
@@ -1006,18 +1196,21 @@ const WEAPONS = {
     shortName: 'SMG',
     slot: 'primary',
     tier: 2,
-    color: '#38bdf8',
+    color: '#67e8f9',
     type: 'ranged',
-    damage: 14,
-    fireRate: 0.15,
+    damage: 9,
+    fireRate: 0.16,
     magSize: 26,
-    reloadTime: 1.6,
-    projectileSpeed: 840,
-    range: 470,
-    spread: 0.08,
+    reloadTime: 1.65,
+    projectileSpeed: 730,
+    range: 310,
+    spread: 0.115,
     pellets: 1,
-    moveMult: 1.02,
-    barrelLen: 26,
+    bulletWidth: 2.0,
+    bulletLen: 8,
+    bulletStyle: 'dart',
+    moveMult: 1.03,
+    barrelLen: 25,
     sound: 'smg',
     auto: true,
   },
@@ -1029,16 +1222,19 @@ const WEAPONS = {
     tier: 2,
     color: '#fb923c',
     type: 'ranged',
-    damage: 13,
-    fireRate: 0.85,
+    damage: 8,
+    fireRate: 0.92,
     magSize: 6,
-    reloadTime: 1.95,
-    projectileSpeed: 760,
-    range: 330,
-    spread: 0.22,
-    pellets: 6,
+    reloadTime: 2.0,
+    projectileSpeed: 640,
+    range: 225,
+    spread: 0.3,
+    pellets: 7,
+    bulletWidth: 4.6,
+    bulletLen: 7,
+    bulletStyle: 'pellet',
     moveMult: 0.96,
-    barrelLen: 28,
+    barrelLen: 27,
     sound: 'shotgun',
     auto: false,
   },
@@ -1048,18 +1244,21 @@ const WEAPONS = {
     shortName: 'Carbine',
     slot: 'primary',
     tier: 3,
-    color: '#a855f7',
+    color: '#c084fc',
     type: 'ranged',
-    damage: 23,
-    fireRate: 0.22,
-    magSize: 22,
-    reloadTime: 1.8,
-    projectileSpeed: 980,
-    range: 670,
-    spread: 0.035,
+    damage: 16,
+    fireRate: 0.26,
+    magSize: 20,
+    reloadTime: 1.85,
+    projectileSpeed: 820,
+    range: 445,
+    spread: 0.04,
     pellets: 1,
+    bulletWidth: 4.2,
+    bulletLen: 16,
+    bulletStyle: 'bolt',
     moveMult: 0.96,
-    barrelLen: 32,
+    barrelLen: 31,
     sound: 'rifle',
     auto: true,
   },
@@ -1071,14 +1270,17 @@ const WEAPONS = {
     tier: 4,
     color: '#facc15',
     type: 'ranged',
-    damage: 60,
-    fireRate: 1.15,
+    damage: 40,
+    fireRate: 1.28,
     magSize: 5,
-    reloadTime: 2.15,
-    projectileSpeed: 1380,
-    range: 900,
-    spread: 0.01,
+    reloadTime: 2.2,
+    projectileSpeed: 1120,
+    range: 615,
+    spread: 0.012,
     pellets: 1,
+    bulletWidth: 6.2,
+    bulletLen: 28,
+    bulletStyle: 'beam',
     moveMult: 0.92,
     barrelLen: 38,
     sound: 'sniper',
@@ -1890,6 +2092,8 @@ class Combatant {
     x,
     y,
     isPlayer = false,
+    isBot = false,
+    peerId = null,
     color = '#2563eb',
     head = 'hood',
     accent = '#93c5fd',
@@ -1905,6 +2109,8 @@ class Combatant {
     this.radius = PLAYER_RADIUS;
     this.angle = Math.random() * Math.PI * 2;
     this.isPlayer = isPlayer;
+    this.isBot = isBot;
+    this.peerId = peerId;
     this.color = color;
     this.head = head;
     this.accent = accent;
@@ -1954,24 +2160,24 @@ class Combatant {
     this.lastHitBy = null;
     this.lastHitTime = 0;
 
-    // Bot AI state
-    this.ai = isPlayer
+    // Bot AI state (only for AI bots, not remote friends or local player)
+    this.ai = !isBot
       ? null
       : {
           state: 'roam',
           targetId: null,
           waypoint: null,
           strafeDir: Math.random() > 0.5 ? 1 : -1,
-          strafeTimer: 1 + Math.random() * 1.5,
-          thinkTimer: Math.random() * 0.25,
-          aimError: (Math.random() - 0.5) * 0.16,
-          aimErrorTimer: 0.4 + Math.random() * 0.5,
+          strafeTimer: 1.1 + Math.random() * 1.6,
+          thinkTimer: Math.random() * 0.35,
+          aimError: (Math.random() - 0.5) * 0.28,
+          aimErrorTimer: 0.45 + Math.random() * 0.55,
           stuckTimer: 0,
           lastX: x,
           lastY: y,
-          skill: 0.65 + Math.random() * 0.3,
-          burstTimer: 0.5 + Math.random() * 0.6,
-          burstCooldown: 0,
+          skill: 0.4 + Math.random() * 0.26, // Calmer, more beatable bots
+          burstTimer: 0.3 + Math.random() * 0.25,
+          burstCooldown: 0.4 + Math.random() * 0.4,
         };
   }
 
@@ -2147,8 +2353,8 @@ function updateBotAI(bot, dt, game) {
     ai.strafeDir = Math.random() > 0.5 ? 1 : -1;
   }
   if (ai.aimErrorTimer <= 0) {
-    ai.aimErrorTimer = 0.35 + Math.random() * 0.45;
-    const maxSpread = 0.24 * (1.18 - ai.skill);
+    ai.aimErrorTimer = 0.42 + Math.random() * 0.55;
+    const maxSpread = 0.36 * (1.22 - ai.skill);
     ai.aimError = (Math.random() - 0.5) * 2 * maxSpread;
   }
 
@@ -2179,7 +2385,7 @@ function updateBotAI(bot, dt, game) {
   for (const other of game.combatants) {
     if (!other.alive || other.id === bot.id) continue;
     const dist = Math.hypot(other.x - bot.x, other.y - bot.y);
-    if (dist > 740) continue;
+    if (dist > 470) continue;
     if (other.isConcealedFrom(bot.x, bot.y)) continue;
     if (!map.hasLineOfSight(bot.x, bot.y, other.x, other.y)) continue;
 
@@ -2280,23 +2486,23 @@ function updateBotAI(bot, dt, game) {
     }
 
     const w = bot.activeWeapon;
-    // Lead target slightly based on velocity
-    const leadT = w.type === 'ranged' ? Math.min(0.35, dist / w.projectileSpeed) * ai.skill : 0;
+    // Slight target lead (less laser-accurate so players can dodge!)
+    const leadT = w.type === 'ranged' ? Math.min(0.18, dist / w.projectileSpeed) * ai.skill : 0;
     const predX = bestEnemy.x + bestEnemy.vx * leadT;
     const predY = bestEnemy.y + bestEnemy.vy * leadT;
     targetAimAngle = Math.atan2(predY - bot.y, predX - bot.x) + ai.aimError;
 
-    // Preferred engagement range per weapon
+    // Preferred engagement range per weapon (matched to shorter weapon ranges)
     const idealDist =
       w.type === 'melee'
         ? 30
         : w.id === 'shotgun'
-          ? 165
+          ? 125
           : w.id === 'sniper'
-            ? 470
+            ? 340
             : w.id === 'rifle'
-              ? 350
-              : 250;
+              ? 260
+              : 195;
 
     const strafeAngle = angleToEnemy + (Math.PI / 2) * ai.strafeDir;
     let radial = 0;
@@ -2388,13 +2594,13 @@ function updateBotAI(bot, dt, game) {
     }
   }
 
-  // Smooth turn toward target aim angle
+  // Slower, more human-like turn speed for bots
   const diff = normalizeAngle(targetAimAngle - bot.angle);
-  const maxTurn = 8.5 * dt;
+  const maxTurn = 5.4 * dt;
   bot.angle += Math.max(-maxTurn, Math.min(maxTurn, diff));
 
-  // Apply velocity
-  const speed = bot.getMoveSpeed();
+  // Apply velocity (bots move slightly slower than human players for fair fights)
+  const speed = bot.getMoveSpeed() * 0.92;
   bot.vx = moveX * speed;
   bot.vy = moveY * speed;
   bot.x += bot.vx * dt;
@@ -2408,8 +2614,8 @@ function updateBotAI(bot, dt, game) {
       game.tryAttack(bot, true);
       ai.burstTimer -= dt;
       if (ai.burstTimer <= 0) {
-        ai.burstTimer = 0.45 + Math.random() * 0.55;
-        ai.burstCooldown = 0.28 + Math.random() * 0.35;
+        ai.burstTimer = 0.28 + Math.random() * 0.28;
+        ai.burstCooldown = 0.55 + Math.random() * 0.45;
       }
     }
   } else {
@@ -2507,6 +2713,7 @@ class InputManager {
 
   _bindKeyboard() {
     window.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
       const code = e.code;
       if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
         // Prevent arrow keys/space from scrolling
@@ -3069,7 +3276,7 @@ class Renderer {
     const showLine = isTouch ? game.input.aimStick.active : true;
     if (!showLine) return;
 
-    const maxLen = w.type === 'melee' ? w.range : Math.min(w.range, isTouch ? 340 : 210);
+    const maxLen = w.type === 'melee' ? w.range : Math.min(w.range, isTouch ? w.range : w.range * 0.65);
     const endX = player.x + Math.cos(player.angle) * maxLen;
     const endY = player.y + Math.sin(player.angle) * maxLen;
     const hit = game.map.raycastObstacle(player.x, player.y, endX, endY);
@@ -3078,9 +3285,8 @@ class Renderer {
 
     ctx.save();
     if (w.type === 'melee') {
-      // Subtle knife arc preview
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.12)';
-      ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
+      ctx.fillStyle = 'rgba(237, 233, 220, 0.1)';
+      ctx.strokeStyle = 'rgba(237, 233, 220, 0.32)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(player.x, player.y);
@@ -3088,10 +3294,21 @@ class Renderer {
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
+    } else if (w.id === 'shotgun') {
+      // Subtle shotgun spread cone so range & width read intuitively
+      ctx.fillStyle = isTouch ? 'rgba(251, 146, 60, 0.12)' : 'rgba(251, 146, 60, 0.06)';
+      ctx.strokeStyle = isTouch ? 'rgba(251, 146, 60, 0.45)' : 'rgba(251, 146, 60, 0.2)';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(player.x, player.y);
+      ctx.arc(player.x, player.y, w.range, player.angle - w.spread, player.angle + w.spread);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
     } else {
-      ctx.strokeStyle = isTouch ? 'rgba(250, 204, 21, 0.55)' : 'rgba(255, 255, 255, 0.18)';
-      ctx.lineWidth = isTouch ? 2.5 : 1.5;
-      ctx.setLineDash([7, 7]);
+      ctx.strokeStyle = isTouch ? 'rgba(224, 177, 67, 0.55)' : 'rgba(237, 233, 220, 0.16)';
+      ctx.lineWidth = isTouch ? 2.2 : 1.3;
+      ctx.setLineDash([6, 6]);
       ctx.beginPath();
       ctx.moveTo(
         player.x + Math.cos(player.angle) * (player.radius + 8),
@@ -3441,19 +3658,88 @@ class Renderer {
   _drawProjectiles(ctx, game) {
     ctx.lineCap = 'round';
     for (const p of game.projectiles) {
-      ctx.globalAlpha = 0.78;
-      ctx.strokeStyle = p.color;
-      ctx.lineWidth = p.width * 0.85;
-      ctx.beginPath();
-      ctx.moveTo(p.prevX, p.prevY);
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
+      const ang = Math.atan2(p.vy, p.vx);
+      const len = p.len || 12;
+      const tailX = p.x - Math.cos(ang) * len;
+      const tailY = p.y - Math.sin(ang) * len;
 
-      ctx.globalAlpha = 0.92;
-      ctx.fillStyle = '#fffbeb';
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.width * 0.48, 0, Math.PI * 2);
-      ctx.fill();
+      if (p.style === 'pellet') {
+        // Chunky shotgun buckshot pellet
+        ctx.globalAlpha = 0.45;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.width * 0.7;
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        ctx.globalAlpha = 0.95;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.width * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff7ed';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.width * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.style === 'beam') {
+        // Heavy wide marksman bolt with bright core
+        ctx.globalAlpha = 0.35;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.width * 1.7;
+        ctx.beginPath();
+        ctx.moveTo(tailX - Math.cos(ang) * 14, tailY - Math.sin(ang) * 14);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        ctx.globalAlpha = 0.95;
+        ctx.strokeStyle = '#fef9c3';
+        ctx.lineWidth = p.width * 0.65;
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      } else if (p.style === 'bolt') {
+        // Punchy carbine bolt
+        ctx.globalAlpha = 0.78;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.width;
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        ctx.globalAlpha = 0.95;
+        ctx.strokeStyle = '#faf5ff';
+        ctx.lineWidth = p.width * 0.42;
+        ctx.beginPath();
+        ctx.moveTo(p.x - Math.cos(ang) * (len * 0.55), p.y - Math.sin(ang) * (len * 0.55));
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      } else if (p.style === 'dart') {
+        // Slim rapid SMG dart
+        ctx.globalAlpha = 0.85;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.width;
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      } else {
+        // Pistol brass slug
+        ctx.globalAlpha = 0.85;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.width;
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#fffbeb';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.width * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
     ctx.globalAlpha = 1;
   }
@@ -3834,6 +4120,328 @@ class Renderer {
   }
 }
 
+// ===== js/net.js =====
+const ROOM_PREFIX = 'pineroyale-room-';
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function generateRoomCode() {
+  let code = '';
+  for (let i = 0; i < 4; i++) {
+    code += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+  }
+  return code;
+}
+
+const PEER_CONFIG = {
+  config: {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+    ],
+  },
+};
+
+class NetManager {
+  constructor(callbacks) {
+    this.cb = callbacks || {};
+    this.role = 'offline'; // 'offline' | 'host' | 'client'
+    this.peer = null;
+    this.roomCode = '';
+    this.localId = 'player';
+    this.connections = new Map(); // host only: peerId -> DataConnection
+    this.hostConn = null;         // client only: DataConnection
+    this.roster = [];             // [{ id, name, styleId, isHost }]
+    this.remoteInputs = new Map(); // host only: peerId -> latest input object
+    this.fillBots = true;
+    this.lastSendTime = 0;
+  }
+
+  get isAvailable() {
+    return typeof window.Peer === 'function';
+  }
+
+  get isHost() {
+    return this.role === 'host';
+  }
+
+  get isClient() {
+    return this.role === 'client';
+  }
+
+  get isOnline() {
+    return this.role === 'host' || this.role === 'client';
+  }
+
+  disconnect() {
+    for (const conn of this.connections.values()) {
+      try { conn.close(); } catch (_) {}
+    }
+    this.connections.clear();
+    if (this.hostConn) {
+      try { this.hostConn.close(); } catch (_) {}
+      this.hostConn = null;
+    }
+    if (this.peer) {
+      try { this.peer.destroy(); } catch (_) {}
+      this.peer = null;
+    }
+    this.role = 'offline';
+    this.roomCode = '';
+    this.localId = 'player';
+    this.roster = [];
+    this.remoteInputs.clear();
+    this.cb.onStatus?.('');
+    this.cb.onRoster?.([]);
+  }
+
+  hostRoom(playerName, styleId) {
+    if (!this.isAvailable) {
+      this.cb.onStatus?.('Online rooms need an internet connection.', true);
+      return;
+    }
+    this.disconnect();
+    this.role = 'host';
+    this.roomCode = generateRoomCode();
+    const peerId = ROOM_PREFIX + this.roomCode;
+    this.localId = 'host';
+    this.roster = [
+      { id: 'host', name: playerName || 'Host', styleId: styleId || 'ranger', isHost: true },
+    ];
+    this.cb.onStatus?.('Opening room...');
+
+    const peer = new window.Peer(peerId, PEER_CONFIG);
+    this.peer = peer;
+
+    peer.on('open', () => {
+      this.cb.onStatus?.(`Room ${this.roomCode} ready — share code with friends.`);
+      this.cb.onRoomOpened?.(this.roomCode);
+      this.cb.onRoster?.(this.roster);
+    });
+
+    peer.on('connection', (conn) => {
+      if (this.roster.length >= 10) {
+        conn.on('open', () => {
+          conn.send({ type: 'error', message: 'Room is full (10/10).' });
+          setTimeout(() => conn.close(), 150);
+        });
+        return;
+      }
+
+      conn.on('open', () => {
+        this.connections.set(conn.peer, conn);
+      });
+
+      conn.on('data', (msg) => {
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'hello') {
+          const existing = this.roster.find((p) => p.id === conn.peer);
+          const cleanName = String(msg.name || 'Friend').trim().slice(0, 14) || 'Friend';
+          const cleanStyle = msg.styleId || 'hunter';
+          if (existing) {
+            existing.name = cleanName;
+            existing.styleId = cleanStyle;
+          } else {
+            this.roster.push({
+              id: conn.peer,
+              name: cleanName,
+              styleId: cleanStyle,
+              isHost: false,
+            });
+          }
+          this.remoteInputs.set(conn.peer, {
+            mx: 0,
+            my: 0,
+            angle: 0,
+            fire: false,
+            justFired: false,
+            actions: [],
+          });
+          this.broadcast({ type: 'roster', roster: this.roster, fillBots: this.fillBots });
+          this.cb.onRoster?.(this.roster);
+        } else if (msg.type === 'input') {
+          const entry = this.remoteInputs.get(conn.peer) || {
+            mx: 0,
+            my: 0,
+            angle: 0,
+            fire: false,
+            justFired: false,
+            actions: [],
+          };
+          entry.mx = Math.max(-1, Math.min(1, Number(msg.mx) || 0));
+          entry.my = Math.max(-1, Math.min(1, Number(msg.my) || 0));
+          entry.angle = Number(msg.angle) || 0;
+          entry.fire = Boolean(msg.fire);
+          if (msg.justFired) entry.justFired = true;
+          this.remoteInputs.set(conn.peer, entry);
+        } else if (msg.type === 'action') {
+          const entry = this.remoteInputs.get(conn.peer);
+          if (entry) {
+            entry.actions.push(msg.action);
+          }
+        }
+      });
+
+      const handleDrop = () => {
+        this.connections.delete(conn.peer);
+        this.remoteInputs.delete(conn.peer);
+        this.roster = this.roster.filter((p) => p.id !== conn.peer);
+        this.broadcast({ type: 'roster', roster: this.roster, fillBots: this.fillBots });
+        this.cb.onRoster?.(this.roster);
+        this.cb.onPeerLeft?.(conn.peer);
+      };
+
+      conn.on('close', handleDrop);
+      conn.on('error', handleDrop);
+    });
+
+    peer.on('error', (err) => {
+      if (err.type === 'unavailable-id') {
+        // Rare room code collision — retry with a fresh code
+        this.hostRoom(playerName, styleId);
+        return;
+      }
+      this.cb.onStatus?.(`Connection error: ${err.type || 'network'}`, true);
+    });
+  }
+
+  updateHostProfile(playerName, styleId) {
+    if (!this.isHost) return;
+    const hostEntry = this.roster.find((p) => p.id === 'host');
+    if (hostEntry) {
+      hostEntry.name = String(playerName || 'Host').trim().slice(0, 14) || 'Host';
+      hostEntry.styleId = styleId || 'ranger';
+      this.broadcast({ type: 'roster', roster: this.roster, fillBots: this.fillBots });
+      this.cb.onRoster?.(this.roster);
+    }
+  }
+
+  setFillBots(enabled) {
+    this.fillBots = Boolean(enabled);
+    if (this.isHost) {
+      this.broadcast({ type: 'roster', roster: this.roster, fillBots: this.fillBots });
+    }
+  }
+
+  joinRoom(rawCode, playerName, styleId) {
+    if (!this.isAvailable) {
+      this.cb.onStatus?.('Online rooms need an internet connection.', true);
+      return;
+    }
+    const code = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length < 4) {
+      this.cb.onStatus?.('Enter a 4-letter room code.', true);
+      return;
+    }
+    this.disconnect();
+    this.role = 'client';
+    this.roomCode = code;
+    this.cb.onStatus?.(`Joining ${code}...`);
+
+    const peer = new window.Peer(undefined, PEER_CONFIG);
+    this.peer = peer;
+
+    peer.on('open', (myId) => {
+      this.localId = myId;
+      const conn = peer.connect(ROOM_PREFIX + code, { reliable: false });
+      this.hostConn = conn;
+
+      conn.on('open', () => {
+        this.cb.onStatus?.(`Joined room ${code} — waiting for host to start.`);
+        conn.send({
+          type: 'hello',
+          name: String(playerName || 'Friend').trim().slice(0, 14) || 'Friend',
+          styleId: styleId || 'hunter',
+        });
+        this.cb.onJoinedRoom?.(code);
+      });
+
+      conn.on('data', (msg) => {
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'error') {
+          this.cb.onStatus?.(msg.message || 'Could not join room.', true);
+          this.disconnect();
+        } else if (msg.type === 'roster') {
+          this.roster = msg.roster || [];
+          this.fillBots = Boolean(msg.fillBots);
+          this.cb.onRoster?.(this.roster);
+        } else if (msg.type === 'start') {
+          this.cb.onMatchStart?.(msg);
+        } else if (msg.type === 'state') {
+          this.cb.onStateSnapshot?.(msg);
+        } else if (msg.type === 'event') {
+          this.cb.onNetEvent?.(msg);
+        }
+      });
+
+      conn.on('close', () => {
+        this.cb.onStatus?.('Host closed the room.', true);
+        this.cb.onHostDisconnected?.();
+      });
+
+      conn.on('error', () => {
+        this.cb.onStatus?.('Lost connection to host.', true);
+      });
+    });
+
+    peer.on('error', (err) => {
+      const msg =
+        err.type === 'peer-unavailable'
+          ? `Room "${code}" not found — check the code.`
+          : `Connection error: ${err.type || 'network'}`;
+      this.cb.onStatus?.(msg, true);
+    });
+  }
+
+  updateClientProfile(playerName, styleId) {
+    if (!this.isClient || !this.hostConn || !this.hostConn.open) return;
+    this.hostConn.send({
+      type: 'hello',
+      name: String(playerName || 'Friend').trim().slice(0, 14) || 'Friend',
+      styleId: styleId || 'hunter',
+    });
+  }
+
+  broadcast(payload) {
+    if (!this.isHost) return;
+    for (const conn of this.connections.values()) {
+      if (conn.open) {
+        try { conn.send(payload); } catch (_) {}
+      }
+    }
+  }
+
+  sendTo(peerId, payload) {
+    const conn = this.connections.get(peerId);
+    if (conn && conn.open) {
+      try { conn.send(payload); } catch (_) {}
+    }
+  }
+
+  sendInput(mx, my, angle, fire, justFired) {
+    if (!this.isClient || !this.hostConn || !this.hostConn.open) return;
+    const now = performance.now();
+    if (!justFired && now - this.lastSendTime < 34) return; // ~30Hz cap
+    this.lastSendTime = now;
+    try {
+      this.hostConn.send({
+        type: 'input',
+        mx: Math.round(mx * 100) / 100,
+        my: Math.round(my * 100) / 100,
+        angle: Math.round(angle * 1000) / 1000,
+        fire: Boolean(fire),
+        justFired: Boolean(justFired),
+      });
+    } catch (_) {}
+  }
+
+  sendAction(action) {
+    if (!this.isClient || !this.hostConn || !this.hostConn.open) return;
+    try {
+      this.hostConn.send({ type: 'action', action });
+    } catch (_) {}
+  }
+}
+
 // ===== js/game.js =====
 function pickWeightedWeapon() {
   const total = UPGRADE_WEAPON_POOL.reduce((s, w) => s + w.weight, 0);
@@ -3845,6 +4453,10 @@ function pickWeightedWeapon() {
   return 'rifle';
 }
 
+function getStyleById(styleId) {
+  return CHARACTER_STYLES.find((s) => s.id === styleId) || CHARACTER_STYLES[0];
+}
+
 class BattleRoyaleGame {
   constructor() {
     this.canvas = document.getElementById('game-canvas');
@@ -3852,6 +4464,7 @@ class BattleRoyaleGame {
     this.renderer = new Renderer(this.canvas, this.minimapCanvas);
 
     this.state = 'menu'; // 'menu' | 'playing' | 'spectating' | 'gameover'
+    this.lobbyTab = 'solo'; // 'solo' | 'friends'
     this.elapsed = 0;
     this.lastFrame = performance.now();
     this.shake = 0;
@@ -3867,49 +4480,46 @@ class BattleRoyaleGame {
     this.loot = [];
     this.airDrops = [];
     this._nextLootId = 1;
+    this._nextProjId = 1;
 
     this.dropTimer = 15;
     this.finalDuelTimer = 0;
     this.selectedStyleId = CHARACTER_STYLES[0].id;
+    this.playerName = 'Ranger';
 
     this.zone = this._createInitialZone();
     this.camera = { x: WORLD_SIZE / 2 - window.innerWidth / 2, y: WORLD_SIZE / 2 - window.innerHeight / 2 };
 
     this.killFeed = [];
     this.bannerTimer = 0;
+    this.snapshotAccum = 0;
+
+    // Multiplayer manager (Host-authoritative WebRTC via PeerJS)
+    this.net = new NetManager({
+      onStatus: (msg, isErr) => this._setNetStatus(msg, isErr),
+      onRoomOpened: (code) => this._onRoomOpened(code),
+      onJoinedRoom: (code) => this._onJoinedRoom(code),
+      onRoster: (roster) => this._renderRoster(roster),
+      onMatchStart: (payload) => this._startClientMatch(payload),
+      onStateSnapshot: (snap) => this._applyClientSnapshot(snap),
+      onNetEvent: (ev) => this._handleClientEvent(ev),
+      onHostDisconnected: () => this._onHostDisconnected(),
+      onPeerLeft: (peerId) => this._onPeerLeftMatch(peerId),
+    });
 
     this.input = new InputManager(this.canvas, {
       onUnlockAudio: () => sound.unlock(),
-      onSlot: (slot) => {
-        if (this.state === 'playing' && this.player?.alive) {
-          this.player.switchSlot(slot);
-        }
-      },
-      onCycleWeapon: (dir) => {
-        if (this.state === 'playing' && this.player?.alive) {
-          this.player.cycleWeapon(dir);
-        }
-      },
-      onReload: () => {
-        if (this.state === 'playing' && this.player?.alive) {
-          if (this.player.startReload()) sound.playReload();
-        }
-      },
-      onHeal: () => {
-        if (this.state === 'playing' && this.player?.alive) {
-          this.player.startHeal();
-        }
-      },
-      onPickup: () => {
-        if (this.state === 'playing' && this.player?.alive) {
-          this.tryManualPickup(this.player);
-        }
-      },
+      onSlot: (slot) => this._handleLocalAction({ kind: 'slot', slot }),
+      onCycleWeapon: (dir) => this._handleLocalAction({ kind: 'cycle', dir }),
+      onReload: () => this._handleLocalAction({ kind: 'reload' }),
+      onHeal: () => this._handleLocalAction({ kind: 'heal' }),
+      onPickup: () => this._handleLocalAction({ kind: 'pickup' }),
     });
 
     this._cacheUI();
     this._bindUI();
     this._initPreviewScene();
+    this._checkInviteLink();
 
     window.addEventListener('resize', () => this.renderer.resize());
     requestAnimationFrame((t) => this._loop(t));
@@ -3946,6 +4556,24 @@ class BattleRoyaleGame {
       modeBtn: document.getElementById('btn-control-mode'),
       lobbyModeButtons: document.querySelectorAll('[data-control-mode]'),
       styleButtons: document.querySelectorAll('[data-char-style]'),
+      inputName: document.getElementById('input-name'),
+      tabSolo: document.getElementById('tab-solo'),
+      tabFriends: document.getElementById('tab-friends'),
+      panelSolo: document.getElementById('panel-solo'),
+      panelFriends: document.getElementById('panel-friends'),
+      friendsSetup: document.getElementById('friends-setup'),
+      friendsRoom: document.getElementById('friends-room'),
+      btnHostRoom: document.getElementById('btn-host-room'),
+      btnJoinRoom: document.getElementById('btn-join-room'),
+      inputRoomCode: document.getElementById('input-room-code'),
+      roomCodeDisplay: document.getElementById('room-code-display'),
+      btnCopyLink: document.getElementById('btn-copy-link'),
+      btnLeaveRoom: document.getElementById('btn-leave-room'),
+      rosterList: document.getElementById('roster-list'),
+      hostBotsRow: document.getElementById('host-bots-row'),
+      chkFillBots: document.getElementById('chk-fill-bots'),
+      btnStartFriends: document.getElementById('btn-start-friends'),
+      netStatus: document.getElementById('net-status'),
       deployBtn: document.getElementById('btn-deploy'),
       playAgainBtn: document.getElementById('btn-play-again'),
       spectateBtn: document.getElementById('btn-spectate'),
@@ -3962,19 +4590,76 @@ class BattleRoyaleGame {
   }
 
   _bindUI() {
+    this.ui.tabSolo.addEventListener('click', () => this._switchLobbyTab('solo'));
+    this.ui.tabFriends.addEventListener('click', () => this._switchLobbyTab('friends'));
+
+    this.ui.inputName.addEventListener('input', () => {
+      this.playerName = this.ui.inputName.value.trim().slice(0, 14) || 'Ranger';
+      if (this.net.isHost) this.net.updateHostProfile(this.playerName, this.selectedStyleId);
+      else if (this.net.isClient) this.net.updateClientProfile(this.playerName, this.selectedStyleId);
+    });
+
     this.ui.deployBtn.addEventListener('click', () => {
       sound.unlock();
-      this.startMatch();
+      if (this.net.isOnline) this.net.disconnect();
+      this.startMatch(false);
+    });
+
+    // Friends room buttons
+    this.ui.btnHostRoom.addEventListener('click', () => {
+      sound.unlock();
+      this.playerName = this.ui.inputName.value.trim().slice(0, 14) || 'Ranger';
+      this.net.hostRoom(this.playerName, this.selectedStyleId);
+    });
+
+    this.ui.btnJoinRoom.addEventListener('click', () => {
+      sound.unlock();
+      this.playerName = this.ui.inputName.value.trim().slice(0, 14) || 'Ranger';
+      this.net.joinRoom(this.ui.inputRoomCode.value, this.playerName, this.selectedStyleId);
+    });
+
+    this.ui.btnLeaveRoom.addEventListener('click', () => {
+      this.net.disconnect();
+      this.ui.friendsRoom.classList.add('hidden');
+      this.ui.friendsSetup.classList.remove('hidden');
+    });
+
+    this.ui.btnCopyLink.addEventListener('click', () => {
+      if (!this.net.roomCode) return;
+      const base = window.location.origin && window.location.origin !== 'null'
+        ? `${window.location.origin}${window.location.pathname}?room=${this.net.roomCode}`
+        : `Room Code: ${this.net.roomCode}`;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(base).then(() => {
+          this.ui.btnCopyLink.textContent = 'Copied';
+          setTimeout(() => (this.ui.btnCopyLink.textContent = 'Copy Link'), 1400);
+        }).catch(() => {});
+      }
+    });
+
+    this.ui.chkFillBots.addEventListener('change', () => {
+      this.net.setFillBots(this.ui.chkFillBots.checked);
+    });
+
+    this.ui.btnStartFriends.addEventListener('click', () => {
+      sound.unlock();
+      if (!this.net.isHost) return;
+      this.startMatch(true);
     });
 
     this.ui.playAgainBtn.addEventListener('click', () => {
       sound.unlock();
-      this.startMatch();
+      if (this.net.isClient) {
+        this._returnToLobby();
+      } else if (this.net.isHost) {
+        this.startMatch(true);
+      } else {
+        this.startMatch(false);
+      }
     });
 
     this.ui.spectateRestartBtn.addEventListener('click', () => {
-      sound.unlock();
-      this.startMatch();
+      this._returnToLobby();
     });
 
     this.ui.spectateBtn.addEventListener('click', () => {
@@ -3987,38 +4672,35 @@ class BattleRoyaleGame {
     // Weapon slots clickable/tappable
     this.ui.slotPistol.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
-      if (this.state === 'playing' && this.player?.alive) this.player.switchSlot('pistol');
+      this._handleLocalAction({ kind: 'slot', slot: 'pistol' });
     });
     this.ui.slotKnife.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
-      if (this.state === 'playing' && this.player?.alive) this.player.switchSlot('knife');
+      this._handleLocalAction({ kind: 'slot', slot: 'knife' });
     });
     this.ui.slotPrimary.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
-      if (this.state === 'playing' && this.player?.alive) this.player.switchSlot('primary');
+      this._handleLocalAction({ kind: 'slot', slot: 'primary' });
     });
 
     // Action buttons (Heal / Reload / Pickup)
     this.ui.healBtn.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
-      if (this.state === 'playing' && this.player?.alive) this.player.startHeal();
+      this._handleLocalAction({ kind: 'heal' });
     });
     this.ui.reloadBtn.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
-      if (this.state === 'playing' && this.player?.alive) {
-        if (this.player.startReload()) sound.playReload();
-      }
+      this._handleLocalAction({ kind: 'reload' });
     });
     this.ui.pickupBtn.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
-      if (this.state === 'playing' && this.player?.alive) this.tryManualPickup(this.player);
+      this._handleLocalAction({ kind: 'pickup' });
     });
 
     // Mute toggle
     this.ui.muteBtn.addEventListener('click', () => {
       sound.setMuted(!sound.muted);
-      this.ui.muteBtn.textContent = sound.muted ? '🔇' : '🔊';
-      this.ui.muteBtn.title = sound.muted ? 'Unmute Sound' : 'Mute Sound';
+      this.ui.muteBtn.textContent = sound.muted ? 'SFX OFF' : 'SFX ON';
     });
 
     // Control mode switcher in HUD
@@ -4042,18 +4724,109 @@ class BattleRoyaleGame {
         this.ui.styleButtons.forEach((b) =>
           b.classList.toggle('active', b.dataset.charStyle === this.selectedStyleId)
         );
+        if (this.net.isHost) this.net.updateHostProfile(this.playerName, this.selectedStyleId);
+        else if (this.net.isClient) this.net.updateClientProfile(this.playerName, this.selectedStyleId);
       });
     });
 
     this._setControlMode('auto');
   }
 
+  _checkInviteLink() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const room = params.get('room');
+      if (room) {
+        this._switchLobbyTab('friends');
+        this.ui.inputRoomCode.value = room.toUpperCase().slice(0, 4);
+        this._setNetStatus(`Invite code ${this.ui.inputRoomCode.value} loaded — tap Join.`);
+      }
+    } catch (_) {}
+  }
+
+  _switchLobbyTab(tab) {
+    this.lobbyTab = tab;
+    this.ui.tabSolo.classList.toggle('active', tab === 'solo');
+    this.ui.tabFriends.classList.toggle('active', tab === 'friends');
+    this.ui.panelSolo.classList.toggle('hidden', tab !== 'solo');
+    this.ui.panelFriends.classList.toggle('hidden', tab !== 'friends');
+  }
+
+  _setNetStatus(msg, isError = false) {
+    if (!this.ui?.netStatus) return;
+    this.ui.netStatus.textContent = msg || '';
+    this.ui.netStatus.classList.toggle('error', Boolean(isError));
+  }
+
+  _onRoomOpened(code) {
+    this.ui.friendsSetup.classList.add('hidden');
+    this.ui.friendsRoom.classList.remove('hidden');
+    this.ui.roomCodeDisplay.textContent = code;
+    this.ui.hostBotsRow.classList.remove('hidden');
+    this.ui.btnStartFriends.classList.remove('hidden');
+    this.ui.btnStartFriends.disabled = false;
+    this.ui.btnStartFriends.textContent = 'Start Match';
+  }
+
+  _onJoinedRoom(code) {
+    this.ui.friendsSetup.classList.add('hidden');
+    this.ui.friendsRoom.classList.remove('hidden');
+    this.ui.roomCodeDisplay.textContent = code;
+    this.ui.hostBotsRow.classList.add('hidden');
+    this.ui.btnStartFriends.classList.remove('hidden');
+    this.ui.btnStartFriends.disabled = true;
+    this.ui.btnStartFriends.textContent = 'Waiting For Host...';
+  }
+
+  _renderRoster(roster) {
+    if (!this.ui?.rosterList) return;
+    this.ui.rosterList.innerHTML = (roster || [])
+      .map(
+        (p) =>
+          `<div class="roster-item"><span>${this._escapeHtml(p.name)}</span><span class="roster-tag">${
+            p.isHost ? 'HOST' : p.styleId
+          }</span></div>`
+      )
+      .join('');
+  }
+
+  _escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  _onHostDisconnected() {
+    if (this.state !== 'menu') {
+      this._returnToLobby();
+      this._switchLobbyTab('friends');
+      this.ui.friendsRoom.classList.add('hidden');
+      this.ui.friendsSetup.classList.remove('hidden');
+      this._setNetStatus('Host disconnected.', true);
+    }
+  }
+
+  _onPeerLeftMatch(peerId) {
+    if (this.state === 'menu') return;
+    const c = this.combatants.find((x) => x.id === peerId && x.alive);
+    if (c) {
+      this._handleElimination(c, null, 'Disconnect');
+    }
+  }
+
+  _returnToLobby() {
+    this.state = 'menu';
+    this.ui.hud.classList.add('hidden');
+    this.ui.gameover.classList.add('hidden');
+    this.ui.spectateBanner.classList.add('hidden');
+    this.ui.lobby.classList.remove('hidden');
+    this.input.reset();
+  }
+
   _setControlMode(mode) {
     this.input.setMode(mode);
     const labels = {
-      auto: this.input.isTouchDevice ? 'Auto (Touch)' : 'Auto (PC)',
-      pc: 'PC Controls',
-      touch: 'Mobile Touch',
+      auto: this.input.isTouchDevice ? 'TOUCH' : 'PC',
+      pc: 'PC',
+      touch: 'TOUCH',
     };
     this.ui.modeBtn.textContent = labels[mode];
     this.ui.lobbyModeButtons.forEach((b) => {
@@ -4061,8 +4834,29 @@ class BattleRoyaleGame {
     });
   }
 
+  _handleLocalAction(action) {
+    if (this.state !== 'playing' || !this.player?.alive) return;
+    if (this.net.isClient) {
+      this.net.sendAction(action);
+      return;
+    }
+    this._applyActionToCombatant(this.player, action);
+  }
+
+  _applyActionToCombatant(c, action) {
+    if (!c || !c.alive || !action) return;
+    if (action.kind === 'slot') c.switchSlot(action.slot);
+    else if (action.kind === 'cycle') c.cycleWeapon(action.dir || 1);
+    else if (action.kind === 'reload') {
+      if (c.startReload() && c.isPlayer) sound.playReload();
+    } else if (action.kind === 'heal') {
+      c.startHeal();
+    } else if (action.kind === 'pickup') {
+      this.tryManualPickup(c);
+    }
+  }
+
   _createInitialZone() {
-    // Pick a slight random offset near map center for the final showdown clearing
     const finalX = WORLD_SIZE / 2 + (Math.random() - 0.5) * 440;
     const finalY = WORLD_SIZE / 2 + (Math.random() - 0.5) * 440;
     return {
@@ -4075,7 +4869,7 @@ class BattleRoyaleGame {
       finalX,
       finalY,
       delayTimer: 0,
-      shrinkSpeed: 36,
+      shrinkSpeed: 34,
       dps: ZONE_DPS_BY_ALIVE[10],
     };
   }
@@ -4091,14 +4885,16 @@ class BattleRoyaleGame {
     this.floatingTexts = [];
   }
 
-  startMatch() {
+  startMatch(isMultiplayerHost = false) {
+    const seed = Date.now();
     this.state = 'playing';
     this.elapsed = 0;
     this.shake = 0;
-    this.dropTimer = 14; // First air drop lands around ~17s, then every ~20s
+    this.dropTimer = 14;
     this.finalDuelTimer = 0;
+    this.snapshotAccum = 0;
 
-    this.map = new ForestMap(Date.now());
+    this.map = new ForestMap(seed);
     this.zone = this._createInitialZone();
     this.projectiles = [];
     this.particles = [];
@@ -4108,51 +4904,89 @@ class BattleRoyaleGame {
     this.killFeed = [];
     this.ui.killFeed.innerHTML = '';
 
-    // Spawn 10 combatants: 1 Player + 9 AI Bots
-    const spawns = this.map.getSpawnPoints(TOTAL_PLAYERS);
+    this.playerName = this.ui.inputName.value.trim().slice(0, 14) || 'Ranger';
+
+    // Build player roster (Human player + Friends if online + optional AI bots)
+    const humanEntries = isMultiplayerHost
+      ? this.net.roster.map((r) => ({
+          id: r.id,
+          name: r.name,
+          styleId: r.styleId,
+          isHost: r.isHost,
+        }))
+      : [
+          {
+            id: 'player',
+            name: this.playerName,
+            styleId: this.selectedStyleId,
+            isHost: true,
+          },
+        ];
+
+    const wantBots = !isMultiplayerHost || this.net.fillBots;
+    const totalCount = wantBots
+      ? Math.max(humanEntries.length, TOTAL_PLAYERS)
+      : Math.max(2, humanEntries.length);
+
+    const spawns = this.map.getSpawnPoints(totalCount);
     const shuffledNames = [...BOT_NAMES].sort(() => Math.random() - 0.5);
+    const botAccents = ['#fca5a5', '#fdba74', '#fde047', '#f9a8d4', '#d8b4fe', '#a5b4fc', '#67e8f9', '#5eead4', '#fda4af'];
 
     this.combatants = [];
-    const chosenStyle =
-      CHARACTER_STYLES.find((s) => s.id === this.selectedStyleId) || CHARACTER_STYLES[0];
-    this.player = new Combatant({
-      id: 'player',
-      name: chosenStyle.name,
-      x: spawns[0].x,
-      y: spawns[0].y,
-      isPlayer: true,
-      color: chosenStyle.color,
-      head: chosenStyle.head,
-      accent: chosenStyle.accent,
-      skin: chosenStyle.skin,
-      pack: chosenStyle.pack,
-    });
-    // Face inward toward forest center at start
-    this.player.angle = Math.atan2(WORLD_SIZE / 2 - this.player.y, WORLD_SIZE / 2 - this.player.x);
-    this.combatants.push(this.player);
-
-    const botAccents = ['#fca5a5', '#fdba74', '#fde047', '#f9a8d4', '#d8b4fe', '#a5b4fc', '#67e8f9', '#5eead4', '#fda4af'];
-    for (let i = 1; i < TOTAL_PLAYERS; i++) {
-      const bot = new Combatant({
-        id: `bot-${i}`,
-        name: shuffledNames[(i - 1) % shuffledNames.length],
+    for (let i = 0; i < humanEntries.length; i++) {
+      const h = humanEntries[i];
+      const st = getStyleById(h.styleId);
+      const isLocal = h.isHost;
+      const c = new Combatant({
+        id: h.id,
+        name: h.name,
         x: spawns[i].x,
         y: spawns[i].y,
+        isPlayer: isLocal,
+        isBot: false,
+        peerId: isLocal ? null : h.id,
+        color: st.color,
+        head: st.head,
+        accent: st.accent,
+        skin: st.skin,
+        pack: st.pack,
+      });
+      c.angle = Math.atan2(WORLD_SIZE / 2 - c.y, WORLD_SIZE / 2 - c.x);
+      this.combatants.push(c);
+      if (isLocal) this.player = c;
+    }
+
+    // Fill remaining slots with bots if enabled (or if solo hosting with 0 friends yet)
+    const botCount = wantBots ? Math.max(0, TOTAL_PLAYERS - humanEntries.length) : 0;
+    for (let b = 0; b < botCount; b++) {
+      const sp = spawns[humanEntries.length + b];
+      const bot = new Combatant({
+        id: `bot-${b + 1}`,
+        name: shuffledNames[b % shuffledNames.length],
+        x: sp.x,
+        y: sp.y,
         isPlayer: false,
-        color: BOT_COLORS[(i - 1) % BOT_COLORS.length],
-        head: BOT_HEADGEAR[(i - 1) % BOT_HEADGEAR.length],
-        accent: botAccents[(i - 1) % botAccents.length],
-        skin: SKIN_TONES[(i - 1) % SKIN_TONES.length],
+        isBot: true,
+        color: BOT_COLORS[b % BOT_COLORS.length],
+        head: BOT_HEADGEAR[b % BOT_HEADGEAR.length],
+        accent: botAccents[b % botAccents.length],
+        skin: SKIN_TONES[b % SKIN_TONES.length],
         pack: '#292524',
       });
       bot.angle = Math.atan2(WORLD_SIZE / 2 - bot.y, WORLD_SIZE / 2 - bot.x);
       this.combatants.push(bot);
     }
 
-    // Sparse initial loot at a few forest landmarks (not too frequent!)
+    // If playing a small friends-only duel (e.g. 2-4 friends, no bots), scale starting zone neatly
+    const startCount = Math.min(10, Math.max(2, this.combatants.length));
+    if (startCount < 10) {
+      const initR = ZONE_RADIUS_BY_ALIVE[Math.min(10, startCount + 2)] || 900;
+      this.zone.radius = initR;
+      this.zone.targetRadius = initR;
+    }
+
     this._spawnInitialSparseLoot();
 
-    // Snap camera immediately to player
     this.camera.x = this.player.x - this.renderer.width / 2;
     this.camera.y = this.player.y - this.renderer.height / 2;
 
@@ -4163,11 +4997,248 @@ class BattleRoyaleGame {
     this.input.reset();
     this.input.syncControlVisibility();
 
-    this.showBanner('🌲 10 Survivors Deployed • Every Elimination Shrinks the Zone', 'info');
+    if (isMultiplayerHost) {
+      this.net.broadcast({
+        type: 'start',
+        seed,
+        combatants: this.combatants.map((c) => ({
+          id: c.id,
+          name: c.name,
+          x: c.x,
+          y: c.y,
+          angle: c.angle,
+          color: c.color,
+          head: c.head,
+          accent: c.accent,
+          skin: c.skin,
+          pack: c.pack,
+          isBot: c.isBot,
+        })),
+      });
+    }
+
+    this.showBanner(`MATCH START  •  ${this.combatants.length} SURVIVORS`, 'info');
+  }
+
+  // Client initializes exact same forest map from host's seed
+  _startClientMatch(payload) {
+    this.state = 'playing';
+    this.elapsed = 0;
+    this.shake = 0;
+    this.map = new ForestMap(payload.seed);
+    this.zone = this._createInitialZone();
+    this.projectiles = [];
+    this.particles = [];
+    this.floatingTexts = [];
+    this.loot = [];
+    this.airDrops = [];
+    this.killFeed = [];
+    this.ui.killFeed.innerHTML = '';
+
+    this.combatants = (payload.combatants || []).map((info) => {
+      const isMe = info.id === this.net.localId;
+      const c = new Combatant({
+        id: info.id,
+        name: info.name,
+        x: info.x,
+        y: info.y,
+        isPlayer: isMe,
+        isBot: info.isBot,
+        color: info.color,
+        head: info.head,
+        accent: info.accent,
+        skin: info.skin,
+        pack: info.pack,
+      });
+      c.angle = info.angle;
+      c._tx = info.x;
+      c._ty = info.y;
+      c._ta = info.angle;
+      if (isMe) this.player = c;
+      return c;
+    });
+
+    if (this.player) {
+      this.camera.x = this.player.x - this.renderer.width / 2;
+      this.camera.y = this.player.y - this.renderer.height / 2;
+    }
+
+    this.ui.lobby.classList.add('hidden');
+    this.ui.gameover.classList.add('hidden');
+    this.ui.spectateBanner.classList.add('hidden');
+    this.ui.hud.classList.remove('hidden');
+    this.input.reset();
+    this.input.syncControlVisibility();
+    this.showBanner(`MATCH START  •  ${this.combatants.length} SURVIVORS`, 'info');
+  }
+
+  _broadcastSnapshot() {
+    if (!this.net.isHost) return;
+    const snap = {
+      type: 'state',
+      elapsed: Math.round(this.elapsed * 10) / 10,
+      zone: {
+        x: Math.round(this.zone.x),
+        y: Math.round(this.zone.y),
+        r: Math.round(this.zone.radius),
+        tx: Math.round(this.zone.targetX),
+        ty: Math.round(this.zone.targetY),
+        tr: Math.round(this.zone.targetRadius),
+        d: Math.round(this.zone.delayTimer * 10) / 10,
+      },
+      c: this.combatants.map((c) => ({
+        id: c.id,
+        x: Math.round(c.x * 10) / 10,
+        y: Math.round(c.y * 10) / 10,
+        vx: Math.round(c.vx),
+        vy: Math.round(c.vy),
+        a: Math.round(c.angle * 100) / 100,
+        hp: Math.round(c.hp),
+        al: c.alive ? 1 : 0,
+        k: c.kills,
+        dmg: Math.round(c.damageDealt),
+        sl: c.activeSlot,
+        pr: c.slots.primary,
+        am: [c.ammo.pistol, c.ammo.primary],
+        hl: c.heals,
+        rl: c.reloading ? Math.round((c.reloading.elapsed / c.reloading.duration) * 100) : 0,
+        he: c.healing ? Math.round((c.healing.elapsed / c.healing.duration) * 100) : 0,
+        hi: c.healing ? c.healing.itemId : null,
+        mz: c.muzzleTimer > 0 ? 1 : 0,
+        hf: c.hitFlash > 0 ? 1 : 0,
+        rv: c.revealedTimer > 0 ? 1 : 0,
+        ib: c.inBush ? 1 : 0,
+        ms: c.meleeSwing ? Math.round((c.meleeSwing.elapsed / c.meleeSwing.duration) * 100) : 0,
+      })),
+      p: this.projectiles.map((p) => ({
+        x: Math.round(p.x),
+        y: Math.round(p.y),
+        vx: Math.round(p.vx),
+        vy: Math.round(p.vy),
+        col: p.color,
+        w: p.width,
+        l: p.len,
+        st: p.style,
+      })),
+      lt: this.loot.map((l) => ({ id: l.id, x: Math.round(l.x), y: Math.round(l.y), k: l.kind, it: l.itemId, ad: l.fromAirDrop ? 1 : 0 })),
+      ad: this.airDrops.map((d) => ({ x: Math.round(d.x), y: Math.round(d.y), el: Math.round(d.elapsed * 100) / 100, dur: d.duration })),
+      dw: this.map.walls.filter((w) => w.destructible).map((w) => [w.id, Math.max(0, Math.round(w.hp))]),
+    };
+    this.net.broadcast(snap);
+  }
+
+  _applyClientSnapshot(snap) {
+    this.elapsed = snap.elapsed ?? this.elapsed;
+    if (snap.zone) {
+      this.zone.x = snap.zone.x;
+      this.zone.y = snap.zone.y;
+      this.zone.radius = snap.zone.r;
+      this.zone.targetX = snap.zone.tx;
+      this.zone.targetY = snap.zone.ty;
+      this.zone.targetRadius = snap.zone.tr;
+      this.zone.delayTimer = snap.zone.d;
+    }
+
+    if (snap.c) {
+      for (const sc of snap.c) {
+        const c = this.combatants.find((x) => x.id === sc.id);
+        if (!c) continue;
+        c._tx = sc.x;
+        c._ty = sc.y;
+        c.vx = sc.vx;
+        c.vy = sc.vy;
+        if (!c.isPlayer) c._ta = sc.a;
+        c.hp = sc.hp;
+        c.alive = Boolean(sc.al);
+        c.kills = sc.k;
+        c.damageDealt = sc.dmg;
+        c.activeSlot = sc.sl;
+        c.slots.primary = sc.pr;
+        c.ammo.pistol = sc.am[0];
+        c.ammo.primary = sc.am[1];
+        c.heals = sc.hl || [];
+        c.reloading = sc.rl > 0 ? { elapsed: sc.rl, duration: 100, slot: sc.sl } : null;
+        c.healing = sc.he > 0 ? { elapsed: sc.he, duration: 100, itemId: sc.hi || 'bandage' } : null;
+        if (sc.mz) {
+          c.muzzleTimer = 0.05;
+          c.recoil = 0.55;
+        }
+        if (sc.hf) c.hitFlash = 0.1;
+        c.revealedTimer = sc.rv ? 1 : 0;
+        c.inBush = Boolean(sc.ib);
+        c.meleeSwing = sc.ms > 0 ? { elapsed: sc.ms, duration: 100, angle: c.angle, dir: 1 } : null;
+      }
+    }
+
+    if (snap.p) {
+      this.projectiles = snap.p.map((p) => ({
+        x: p.x,
+        y: p.y,
+        prevX: p.x - p.vx * 0.016,
+        prevY: p.y - p.vy * 0.016,
+        vx: p.vx,
+        vy: p.vy,
+        color: p.col,
+        width: p.w,
+        len: p.l,
+        style: p.st,
+      }));
+    }
+
+    if (snap.lt) {
+      this.loot = snap.lt.map((l) => ({
+        id: l.id,
+        x: l.x,
+        y: l.y,
+        kind: l.k,
+        itemId: l.it,
+        fromAirDrop: Boolean(l.ad),
+      }));
+    }
+
+    if (snap.ad) {
+      this.airDrops = snap.ad.map((d) => ({
+        x: d.x,
+        y: d.y,
+        elapsed: d.el,
+        duration: d.dur,
+      }));
+    }
+
+    if (snap.dw) {
+      const hpById = new Map(snap.dw);
+      for (const w of this.map.walls) {
+        if (w.destructible && hpById.has(w.id)) {
+          w.hp = hpById.get(w.id);
+        }
+      }
+    }
+  }
+
+  _handleClientEvent(ev) {
+    if (ev.kind === 'banner') {
+      this.showBanner(ev.text, ev.style || 'info');
+    } else if (ev.kind === 'killfeed') {
+      this.addKillFeed(ev.text, Boolean(ev.highlight));
+    } else if (ev.kind === 'sound') {
+      if (ev.sfx === 'weapon') {
+        const vol = this._distanceVolume(ev.x, ev.y, ev.ownerId === this.net.localId);
+        sound.playWeapon(ev.weaponSound, vol);
+      } else if (ev.sfx === 'zone') sound.playZoneShrink();
+      else if (ev.sfx === 'drop') sound.playDropAlert();
+      else if (ev.sfx === 'pickup' && ev.targetId === this.net.localId) sound.playPickup();
+      else if (ev.sfx === 'heal' && ev.targetId === this.net.localId) sound.playHealComplete();
+      else if (ev.sfx === 'hit' && ev.targetId === this.net.localId) sound.playHit(ev.isKill);
+    } else if (ev.kind === 'gameover' && ev.targetId === this.net.localId) {
+      this._showGameOver(ev.victory, ev.placement);
+    } else if (ev.kind === 'particles') {
+      this.spawnParticles(ev.x, ev.y, ev.color, ev.count || 6, ev.speed || 120);
+    } else if (ev.kind === 'float' && (!ev.targetId || ev.targetId === this.net.localId)) {
+      this.addFloatingText(ev.x, ev.y, ev.text, ev.color);
+    }
   }
 
   _spawnInitialSparseLoot() {
-    // Only 4 subtle pickups at match start: 2 weapons + 2 field bandages at random landmarks
     const shuffledLandmarks = [...this.map.landmarks].sort(() => Math.random() - 0.5);
     for (let i = 0; i < 2; i++) {
       const lm = shuffledLandmarks[i];
@@ -4193,7 +5264,6 @@ class BattleRoyaleGame {
   }
 
   _scheduleAirDrop() {
-    // Cap total ground loot so drops stay special and never flood the map
     if (this.loot.length >= 9 || this.airDrops.length >= 2) return;
 
     const pt = this.map.findOpenPointNear(
@@ -4218,7 +5288,12 @@ class BattleRoyaleGame {
 
     const meta = isWeapon ? WEAPONS[itemId] : HEAL_ITEMS[itemId];
     sound.playDropAlert();
-    this.showBanner(`📦 Supply Drop inbound: ${meta.name}`, 'drop');
+    const text = `AIRDROP  •  ${meta.shortName.toUpperCase()}`;
+    this.showBanner(text, 'drop');
+    if (this.net.isHost) {
+      this.net.broadcast({ type: 'event', kind: 'banner', text, style: 'drop' });
+      this.net.broadcast({ type: 'event', kind: 'sound', sfx: 'drop' });
+    }
   }
 
   getAliveCombatants() {
@@ -4246,7 +5321,7 @@ class BattleRoyaleGame {
   showBanner(text, kind = 'info') {
     this.ui.banner.textContent = text;
     this.ui.banner.className = `event-banner show ${kind}`;
-    this.bannerTimer = 3.2;
+    this.bannerTimer = 2.8;
   }
 
   addKillFeed(text, highlight = false) {
@@ -4257,12 +5332,12 @@ class BattleRoyaleGame {
 
   _renderKillFeed() {
     this.ui.killFeed.innerHTML = this.killFeed
-      .map((item) => `<div class="kill-entry${item.highlight ? ' highlight' : ''}">${item.text}</div>`)
+      .map((item) => `<div class="kill-entry${item.highlight ? ' highlight' : ''}">${this._escapeHtml(item.text)}</div>`)
       .join('');
   }
 
   addFloatingText(x, y, text, color = '#ffffff') {
-    this.floatingTexts.push({ x, y, text, color, age: 0, life: 0.8 });
+    this.floatingTexts.push({ x, y, text, color, age: 0, life: 0.75 });
   }
 
   spawnParticles(x, y, color, count = 6, speed = 130) {
@@ -4274,19 +5349,30 @@ class BattleRoyaleGame {
         y,
         vx: Math.cos(a) * spd,
         vy: Math.sin(a) * spd,
-        size: 2.5 + Math.random() * 3.5,
+        size: 2.5 + Math.random() * 3.2,
         color,
         age: 0,
-        life: 0.22 + Math.random() * 0.28,
+        life: 0.2 + Math.random() * 0.25,
       });
     }
   }
 
   onHealCompleted(combatant, item) {
-    this.spawnParticles(combatant.x, combatant.y, '#4ade80', 12, 95);
+    this.spawnParticles(combatant.x, combatant.y, '#6cb562', 10, 85);
     if (combatant.isPlayer) {
       sound.playHealComplete();
-      this.addFloatingText(combatant.x, combatant.y - 24, `+${item.healAmount} HP`, '#4ade80');
+      this.addFloatingText(combatant.x, combatant.y - 24, `+${item.healAmount}`, '#7cc96b');
+    } else if (this.net.isHost && combatant.peerId) {
+      this.net.sendTo(combatant.peerId, { type: 'event', kind: 'sound', sfx: 'heal', targetId: combatant.id });
+      this.net.sendTo(combatant.peerId, {
+        type: 'event',
+        kind: 'float',
+        targetId: combatant.id,
+        x: combatant.x,
+        y: combatant.y - 24,
+        text: `+${item.healAmount}`,
+        color: '#7cc96b',
+      });
     }
   }
 
@@ -4295,10 +5381,7 @@ class BattleRoyaleGame {
     const w = combatant.activeWeapon;
     if (combatant.fireCooldown > 0) return;
 
-    // Cancel healing if attacking
-    if (combatant.healing) {
-      combatant.cancelHeal();
-    }
+    if (combatant.healing) combatant.cancelHeal();
 
     // Melee Knife
     if (w.type === 'melee') {
@@ -4312,10 +5395,20 @@ class BattleRoyaleGame {
       };
       combatant.revealedTimer = 1.2;
 
-      const vol = this._distanceVolume(combatant.x, combatant.y);
+      const vol = this._distanceVolume(combatant.x, combatant.y, combatant.isPlayer);
       sound.playWeapon('knife', vol);
+      if (this.net.isHost) {
+        this.net.broadcast({
+          type: 'event',
+          kind: 'sound',
+          sfx: 'weapon',
+          weaponSound: 'knife',
+          x: combatant.x,
+          y: combatant.y,
+          ownerId: combatant.id,
+        });
+      }
 
-      // Check enemy hits inside knife cone
       for (const other of this.combatants) {
         if (!other.alive || other.id === combatant.id) continue;
         const dx = other.x - combatant.x;
@@ -4324,12 +5417,10 @@ class BattleRoyaleGame {
         if (dist > w.range + other.radius) continue;
         const angDiff = Math.abs(normalizeAngle(Math.atan2(dy, dx) - combatant.angle));
         if (angDiff > w.arc * 0.55) continue;
-        // Must have clear line (cannot knife through solid stone walls)
         if (!this.map.hasLineOfSight(combatant.x, combatant.y, other.x, other.y)) continue;
         this._applyDamage(other, w.damage, combatant, w.shortName);
       }
 
-      // Knife also chops wooden crates/barricades cleanly
       const tipX = combatant.x + Math.cos(combatant.angle) * w.range;
       const tipY = combatant.y + Math.sin(combatant.angle) * w.range;
       const wallHit = this.map.raycastObstacle(combatant.x, combatant.y, tipX, tipY);
@@ -4342,9 +5433,7 @@ class BattleRoyaleGame {
     // Ranged Weapon
     if (combatant.reloading) return;
     if (combatant.currentAmmo <= 0) {
-      if (combatant.startReload() && combatant.isPlayer) {
-        sound.playReload();
-      }
+      if (combatant.startReload() && combatant.isPlayer) sound.playReload();
       return;
     }
 
@@ -4352,22 +5441,41 @@ class BattleRoyaleGame {
     combatant.fireCooldown = w.fireRate;
     combatant.muzzleTimer = 0.045;
     combatant.recoil = w.id === 'shotgun' || w.id === 'sniper' ? 1.0 : 0.6;
-    combatant.revealedTimer = 1.75; // Firing breaks bush concealment!
+    combatant.revealedTimer = 1.75;
 
     const vol = this._distanceVolume(combatant.x, combatant.y, combatant.isPlayer);
     sound.playWeapon(w.sound, vol);
+    if (this.net.isHost) {
+      this.net.broadcast({
+        type: 'event',
+        kind: 'sound',
+        sfx: 'weapon',
+        weaponSound: w.sound,
+        x: combatant.x,
+        y: combatant.y,
+        ownerId: combatant.id,
+      });
+    }
 
     if (combatant.isPlayer) {
-      this.shake = Math.max(this.shake, w.id === 'shotgun' || w.id === 'sniper' ? 0.28 : 0.06);
+      this.shake = Math.max(this.shake, w.id === 'shotgun' || w.id === 'sniper' ? 0.26 : 0.05);
     }
 
     const muzzleX = combatant.x + Math.cos(combatant.angle) * (w.barrelLen + 4);
     const muzzleY = combatant.y + Math.sin(combatant.angle) * (w.barrelLen + 4);
 
     for (let i = 0; i < w.pellets; i++) {
-      const spreadOffset = (Math.random() - 0.5) * 2 * w.spread;
+      // For shotgun, fan pellets evenly + slight jitter so wide spread feels intentional
+      let spreadOffset;
+      if (w.pellets > 1) {
+        const frac = (i / (w.pellets - 1)) * 2 - 1;
+        spreadOffset = frac * w.spread + (Math.random() - 0.5) * 0.06;
+      } else {
+        spreadOffset = (Math.random() - 0.5) * 2 * w.spread;
+      }
       const a = combatant.angle + spreadOffset;
       this.projectiles.push({
+        id: this._nextProjId++,
         ownerId: combatant.id,
         weaponName: w.shortName,
         x: muzzleX,
@@ -4380,15 +5488,14 @@ class BattleRoyaleGame {
         distTraveled: 0,
         maxRange: w.range,
         color: w.color,
-        width: w.id === 'sniper' ? 3.5 : w.id === 'shotgun' ? 2.2 : 2.6,
+        width: w.bulletWidth || 3,
+        len: w.bulletLen || 10,
+        style: w.bulletStyle || 'slug',
       });
     }
 
-    // Auto-reload when magazine hits 0
     if (combatant.currentAmmo === 0) {
-      if (combatant.startReload() && combatant.isPlayer) {
-        sound.playReload();
-      }
+      if (combatant.startReload() && combatant.isPlayer) sound.playReload();
     }
   }
 
@@ -4397,15 +5504,15 @@ class BattleRoyaleGame {
     const focus = this.getFocusCombatant();
     if (!focus) return 0.25;
     const d = Math.hypot(x - focus.x, y - focus.y);
-    const ratio = Math.max(0, 1 - d / 680);
-    return ratio * ratio * 0.45;
+    const ratio = Math.max(0, 1 - d / 660);
+    return ratio * ratio * 0.42;
   }
 
   _damageWall(wall, dmg, hitX, hitY) {
     wall.hp -= dmg;
-    this.spawnParticles(hitX, hitY, '#b47b47', 6, 120);
+    this.spawnParticles(hitX, hitY, '#b47b47', 6, 115);
     if (wall.hp <= 0) {
-      this.spawnParticles(wall.x + wall.w / 2, wall.y + wall.h / 2, '#925e32', 16, 180);
+      this.spawnParticles(wall.x + wall.w / 2, wall.y + wall.h / 2, '#925e32', 14, 165);
     }
   }
 
@@ -4421,13 +5528,27 @@ class BattleRoyaleGame {
       attacker.damageDealt += amount;
     }
 
-    this.spawnParticles(target.x, target.y, '#ef4444', 7, 150);
+    this.spawnParticles(target.x, target.y, '#d9534f', 6, 135);
+    if (this.net.isHost) {
+      this.net.broadcast({ type: 'event', kind: 'particles', x: target.x, y: target.y, color: '#d9534f', count: 6 });
+    }
 
     if (attacker && attacker.isPlayer) {
       sound.playHit(target.hp <= 0);
-      this.addFloatingText(target.x + (Math.random() - 0.5) * 14, target.y - 22, `-${Math.round(amount)}`, '#fde047');
+      this.addFloatingText(target.x + (Math.random() - 0.5) * 14, target.y - 22, `-${Math.round(amount)}`, '#f6df98');
+    } else if (attacker && this.net.isHost && attacker.peerId) {
+      this.net.sendTo(attacker.peerId, { type: 'event', kind: 'sound', sfx: 'hit', targetId: attacker.id, isKill: target.hp <= 0 });
+      this.net.sendTo(attacker.peerId, {
+        type: 'event',
+        kind: 'float',
+        targetId: attacker.id,
+        x: target.x,
+        y: target.y - 22,
+        text: `-${Math.round(amount)}`,
+        color: '#f6df98',
+      });
     } else if (target.isPlayer) {
-      this.shake = Math.max(this.shake, 0.35);
+      this.shake = Math.max(this.shake, 0.25);
     }
 
     if (target.hp <= 0) {
@@ -4442,17 +5563,23 @@ class BattleRoyaleGame {
     victim.placement = aliveBefore;
     victim.eliminatedAt = this.elapsed;
 
-    this.spawnParticles(victim.x, victim.y, victim.color, 20, 210);
-
-    if (killer && killer.id !== victim.id) {
-      killer.kills++;
-      const msg = `${killer.name} [${weaponName}] ${victim.name}`;
-      this.addKillFeed(msg, killer.isPlayer || victim.isPlayer);
-    } else {
-      this.addKillFeed(`☠️ ${victim.name} fell to the Storm`, victim.isPlayer);
+    this.spawnParticles(victim.x, victim.y, victim.color, 18, 190);
+    if (this.net.isHost) {
+      this.net.broadcast({ type: 'event', kind: 'particles', x: victim.x, y: victim.y, color: victim.color, count: 16 });
     }
 
-    // Drop upgraded weapon + heal loot on death (subtle, useful reward for kills!)
+    let feedText;
+    if (killer && killer.id !== victim.id) {
+      killer.kills++;
+      feedText = `${killer.name} ▸ ${victim.name} · ${weaponName}`;
+    } else {
+      feedText = `${victim.name} · Storm`;
+    }
+    this.addKillFeed(feedText, killer?.isPlayer || victim.isPlayer);
+    if (this.net.isHost) {
+      this.net.broadcast({ type: 'event', kind: 'killfeed', text: feedText, highlight: false });
+    }
+
     if (victim.slots.primary) {
       this._addLootItem(victim.x + 12, victim.y, 'weapon', victim.slots.primary, false);
     }
@@ -4464,34 +5591,50 @@ class BattleRoyaleGame {
 
     const aliveNow = this.getAliveCombatants();
 
-    // CORE MECHANIC: Zone shrinks every time someone dies!
     if (aliveNow.length >= 2) {
-      this._triggerDeathZoneShrink(aliveNow.length, victim.name);
+      this._triggerDeathZoneShrink(aliveNow.length);
     }
 
-    // Check match end conditions
     if (victim.isPlayer) {
       this._showGameOver(false, victim.placement);
-    } else if (aliveNow.length === 1) {
+    } else if (this.net.isHost && victim.peerId) {
+      this.net.sendTo(victim.peerId, {
+        type: 'event',
+        kind: 'gameover',
+        targetId: victim.id,
+        victory: false,
+        placement: victim.placement,
+      });
+    }
+
+    if (aliveNow.length === 1) {
       const winner = aliveNow[0];
       winner.placement = 1;
       if (winner.isPlayer) {
         this._showGameOver(true, 1);
-      } else if (this.state === 'spectating') {
-        this.showBanner(`🏆 ${winner.name} won the match!`, 'drop');
+      } else if (this.net.isHost && winner.peerId) {
+        this.net.sendTo(winner.peerId, {
+          type: 'event',
+          kind: 'gameover',
+          targetId: winner.id,
+          victory: true,
+          placement: 1,
+        });
+      }
+      if (this.state === 'spectating') {
+        this.showBanner(`WINNER  •  ${winner.name.toUpperCase()}`, 'drop');
       }
     } else if (this.state === 'spectating' && this.spectateTargetId === victim.id) {
       this._pickNextSpectateTarget();
     }
   }
 
-  _triggerDeathZoneShrink(aliveCount, victimName) {
+  _triggerDeathZoneShrink(aliveCount) {
     const newRadius = ZONE_RADIUS_BY_ALIVE[aliveCount] ?? 180;
     if (newRadius < this.zone.targetRadius) {
       const oldRadius = this.zone.targetRadius;
       this.zone.targetRadius = newRadius;
       this.zone.dps = ZONE_DPS_BY_ALIVE[aliveCount] ?? 18;
-      // Smoothly pull center toward final forest clearing while keeping new circle inside old circle
       const maxShift = Math.max(0, oldRadius - newRadius - 10);
       const dx = this.zone.finalX - this.zone.targetX;
       const dy = this.zone.finalY - this.zone.targetY;
@@ -4503,7 +5646,12 @@ class BattleRoyaleGame {
       }
       this.zone.delayTimer = 1.6;
       sound.playZoneShrink();
-      this.showBanner(`⚠️ ${victimName} eliminated • Zone shrinking! (${aliveCount} alive)`, 'zone');
+      const text = `ZONE CLOSING  •  ${aliveCount} LEFT`;
+      this.showBanner(text, 'zone');
+      if (this.net.isHost) {
+        this.net.broadcast({ type: 'event', kind: 'banner', text, style: 'zone' });
+        this.net.broadcast({ type: 'event', kind: 'sound', sfx: 'zone' });
+      }
     }
   }
 
@@ -4512,12 +5660,13 @@ class BattleRoyaleGame {
     this.ui.gameover.classList.remove('hidden');
     this.ui.spectateBanner.classList.add('hidden');
     this.ui.spectateBtn.classList.toggle('hidden', victory || this.getAliveCombatants().length <= 1);
+    this.ui.playAgainBtn.textContent = this.net.isClient ? 'Back To Room' : 'Play Again';
 
-    this.ui.endTitle.textContent = victory ? '🏆 VICTORY ROYALE' : 'ELIMINATED';
+    this.ui.endTitle.textContent = victory ? 'VICTORY' : 'ELIMINATED';
     this.ui.endTitle.className = victory ? 'end-title victory' : 'end-title defeat';
     this.ui.endSubtitle.textContent = victory
-      ? 'Last survivor standing in Whispering Pines!'
-      : `Finished #${placement} out of ${TOTAL_PLAYERS}`;
+      ? 'Last survivor in Whispering Pines'
+      : `Ranked #${placement} of ${this.combatants.length}`;
 
     this.ui.statPlace.textContent = `#${placement}`;
     this.ui.statKills.textContent = String(this.player.kills);
@@ -4537,7 +5686,9 @@ class BattleRoyaleGame {
       this.loot.splice(idx, 1);
       if (combatant.isPlayer) {
         sound.playPickup();
-        this.addFloatingText(combatant.x, combatant.y - 26, `+ ${HEAL_ITEMS[item.itemId].shortName}`, '#4ade80');
+        this.addFloatingText(combatant.x, combatant.y - 26, `+ ${HEAL_ITEMS[item.itemId].shortName}`, '#7cc96b');
+      } else if (this.net.isHost && combatant.peerId) {
+        this.net.sendTo(combatant.peerId, { type: 'event', kind: 'sound', sfx: 'pickup', targetId: combatant.id });
       }
       return true;
     }
@@ -4554,9 +5705,11 @@ class BattleRoyaleGame {
           this.addFloatingText(
             combatant.x,
             combatant.y - 26,
-            WEAPONS[item.itemId].name,
+            WEAPONS[item.itemId].shortName,
             WEAPONS[item.itemId].color
           );
+        } else if (this.net.isHost && combatant.peerId) {
+          this.net.sendTo(combatant.peerId, { type: 'event', kind: 'sound', sfx: 'pickup', targetId: combatant.id });
         }
         return true;
       }
@@ -4588,7 +5741,6 @@ class BattleRoyaleGame {
   }
 
   _update(dt) {
-    // Menu idle camera gentle pan over the forest map
     if (this.state === 'menu') {
       this.elapsed += dt;
       const cx = WORLD_SIZE / 2 + Math.cos(this.elapsed * 0.14) * 320;
@@ -4598,17 +5750,20 @@ class BattleRoyaleGame {
       return;
     }
 
+    // Client-side interpolation & input streaming when joined to a friend's room
+    if (this.net.isClient) {
+      this._updateClient(dt);
+      return;
+    }
+
     this.elapsed += dt;
     if (this.shake > 0) this.shake = Math.max(0, this.shake - dt * 2.4);
 
     if (this.bannerTimer > 0) {
       this.bannerTimer -= dt;
-      if (this.bannerTimer <= 0) {
-        this.ui.banner.classList.remove('show');
-      }
+      if (this.bannerTimer <= 0) this.ui.banner.classList.remove('show');
     }
 
-    // Age kill feed entries
     let feedChanged = false;
     for (let i = this.killFeed.length - 1; i >= 0; i--) {
       this.killFeed[i].age += dt;
@@ -4619,7 +5774,6 @@ class BattleRoyaleGame {
     }
     if (feedChanged) this._renderKillFeed();
 
-    // Periodic controlled supply drops ("not too often")
     const aliveList = this.getAliveCombatants();
     if (aliveList.length >= 2) {
       this.dropTimer -= dt;
@@ -4629,7 +5783,6 @@ class BattleRoyaleGame {
       }
     }
 
-    // Sudden-death gentle squeeze if final 2 stalemate for >22 seconds
     if (aliveList.length === 2 && this.zone.radius <= this.zone.targetRadius + 4) {
       this.finalDuelTimer += dt;
       if (this.finalDuelTimer > 22 && this.zone.targetRadius > 65) {
@@ -4637,18 +5790,16 @@ class BattleRoyaleGame {
       }
     }
 
-    // Update parachuting air drops
     for (let i = this.airDrops.length - 1; i >= 0; i--) {
       const d = this.airDrops[i];
       d.elapsed += dt;
       if (d.elapsed >= d.duration) {
         this._addLootItem(d.x, d.y, d.kind, d.itemId, true);
-        this.spawnParticles(d.x, d.y, '#facc15', 14, 140);
+        this.spawnParticles(d.x, d.y, '#e0b143', 12, 130);
         this.airDrops.splice(i, 1);
       }
     }
 
-    // Update shrinking safe zone
     if (this.zone.delayTimer > 0) {
       this.zone.delayTimer = Math.max(0, this.zone.delayTimer - dt);
     } else if (this.zone.radius > this.zone.targetRadius) {
@@ -4660,22 +5811,23 @@ class BattleRoyaleGame {
       this.zone.y += (this.zone.targetY - this.zone.y) * ratio;
     }
 
-    // Update player controls
+    // Update local player (host or solo)
     if (this.state === 'playing' && this.player && this.player.alive) {
       this._updatePlayer(dt);
     }
 
-    // Update all combatants (timers, bush state, bot AI, auto-pickup, storm damage)
+    // Update remote friend players (on Host) & AI bots
     for (const c of this.combatants) {
       if (!c.alive) continue;
       c.inBush = this.map.isInBush(c.x, c.y);
       c.updateTimers(dt, this);
 
-      if (!c.isPlayer) {
+      if (c.isBot) {
         updateBotAI(c, dt, this);
+      } else if (c.peerId) {
+        this._updateRemoteFriend(c, dt);
       }
 
-      // Auto-pickup heals (if room) and primary weapon (if primary slot empty)
       for (let i = this.loot.length - 1; i >= 0; i--) {
         const item = this.loot[i];
         if (Math.hypot(item.x - c.x, item.y - c.y) < c.radius + 16) {
@@ -4683,7 +5835,6 @@ class BattleRoyaleGame {
         }
       }
 
-      // Storm zone damage outside current circle
       const distFromZone = Math.hypot(c.x - this.zone.x, c.y - this.zone.y);
       if (distFromZone > this.zone.radius) {
         c.hp -= this.zone.dps * dt;
@@ -4694,7 +5845,7 @@ class BattleRoyaleGame {
       }
     }
 
-    // Soft combatant-to-combatant separation so characters don't overlap identically
+    // Combatant separation
     for (let i = 0; i < this.combatants.length; i++) {
       const a = this.combatants[i];
       if (!a.alive) continue;
@@ -4718,47 +5869,90 @@ class BattleRoyaleGame {
       }
     }
 
-    // Update projectiles
     this._updateProjectiles(dt);
-
-    // Update particles & floating texts
-    for (let i = this.particles.length - 1; i >= 0; i--) {
-      const pt = this.particles[i];
-      pt.age += dt;
-      if (pt.age >= pt.life) {
-        this.particles.splice(i, 1);
-      } else {
-        pt.x += pt.vx * dt;
-        pt.y += pt.vy * dt;
-        pt.vx *= 0.92;
-        pt.vy *= 0.92;
-      }
-    }
-    for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
-      const ft = this.floatingTexts[i];
-      ft.age += dt;
-      ft.y -= 28 * dt;
-      if (ft.age >= ft.life) this.floatingTexts.splice(i, 1);
-    }
-
-    // Smooth camera follow on player or spectate target
-    const focus = this.getFocusCombatant();
-    if (focus) {
-      // Slight look-ahead toward pointer on PC for better tactical awareness
-      let lookX = 0;
-      let lookY = 0;
-      if (!this.input.useTouchControls && this.state === 'playing' && focus.isPlayer) {
-        lookX = Math.max(-65, Math.min(65, (this.input.mouseX - this.renderer.width / 2) * 0.14));
-        lookY = Math.max(-48, Math.min(48, (this.input.mouseY - this.renderer.height / 2) * 0.14));
-      }
-      const targetCamX = focus.x + lookX - this.renderer.width / 2;
-      const targetCamY = focus.y + lookY - this.renderer.height / 2;
-      const lerp = 1 - Math.exp(-9 * dt);
-      this.camera.x += (targetCamX - this.camera.x) * lerp;
-      this.camera.y += (targetCamY - this.camera.y) * lerp;
-    }
-
+    this._updateVFX(dt);
+    this._updateCamera(dt);
     this._syncHUD();
+
+    // Host broadcasts 20Hz state snapshots to connected friends
+    if (this.net.isHost) {
+      this.snapshotAccum += dt;
+      if (this.snapshotAccum >= 0.05) {
+        this.snapshotAccum = 0;
+        this._broadcastSnapshot();
+      }
+    }
+  }
+
+  _updateClient(dt) {
+    if (this.shake > 0) this.shake = Math.max(0, this.shake - dt * 2.4);
+    if (this.bannerTimer > 0) {
+      this.bannerTimer -= dt;
+      if (this.bannerTimer <= 0) this.ui.banner.classList.remove('show');
+    }
+
+    // Send local player's movement & aim inputs to host
+    if (this.state === 'playing' && this.player && this.player.alive) {
+      const move = this.input.getMoveVector();
+      const aim = this.input.getAimAndFire(this.player, this.camera);
+      this.player.angle = aim.angle;
+      this.net.sendInput(move.x, move.y, aim.angle, aim.isFiring, aim.justPressed);
+    }
+
+    // Smooth interpolation of combatants & projectiles between snapshots
+    const lerp = 1 - Math.exp(-16 * dt);
+    for (const c of this.combatants) {
+      if (!c.alive) continue;
+      if (c._tx !== undefined) {
+        c.x += (c._tx - c.x) * lerp;
+        c.y += (c._ty - c.y) * lerp;
+      }
+      if (!c.isPlayer && c._ta !== undefined) {
+        const diff = normalizeAngle(c._ta - c.angle);
+        c.angle += diff * lerp;
+      }
+      if (c.muzzleTimer > 0) c.muzzleTimer = Math.max(0, c.muzzleTimer - dt);
+      if (c.hitFlash > 0) c.hitFlash = Math.max(0, c.hitFlash - dt);
+      if (c.recoil > 0) c.recoil = Math.max(0, c.recoil - dt * 5.5);
+      const spd = Math.hypot(c.vx, c.vy);
+      if (spd > 18) c.walkPhase += (spd / 24) * dt;
+    }
+
+    for (const p of this.projectiles) {
+      p.prevX = p.x;
+      p.prevY = p.y;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+    }
+
+    this._updateVFX(dt);
+    this._updateCamera(dt);
+    this._syncHUD();
+  }
+
+  _updateRemoteFriend(c, dt) {
+    const inp = this.net.remoteInputs.get(c.peerId);
+    if (!inp) return;
+
+    while (inp.actions.length > 0) {
+      this._applyActionToCombatant(c, inp.actions.shift());
+    }
+
+    const mag = Math.hypot(inp.mx, inp.my);
+    const nx = mag > 1 ? inp.mx / mag : inp.mx;
+    const ny = mag > 1 ? inp.my / mag : inp.my;
+    const speed = c.getMoveSpeed();
+    c.vx = nx * speed;
+    c.vy = ny * speed;
+    c.x += c.vx * dt;
+    c.y += c.vy * dt;
+    this.map.resolveCircleCollisions(c);
+    c.angle = inp.angle;
+
+    if (inp.justFired || inp.fire) {
+      this.tryAttack(c, inp.fire);
+      inp.justFired = false;
+    }
   }
 
   _updatePlayer(dt) {
@@ -4774,12 +5968,8 @@ class BattleRoyaleGame {
     const aim = this.input.getAimAndFire(p, this.camera);
     p.angle = aim.angle;
 
-    const w = p.activeWeapon;
-    if (aim.justPressed || (aim.isFiring && (w.auto || this.input.useTouchControls || w.type === 'melee'))) {
+    if (aim.justPressed || aim.isFiring) {
       this.tryAttack(p, aim.isFiring);
-    } else if (aim.isFiring && !w.auto) {
-      // Allow holding mouse button on semi-auto weapons too for smoother accessibility
-      this.tryAttack(p, true);
     }
   }
 
@@ -4792,15 +5982,14 @@ class BattleRoyaleGame {
       const nextY = p.y + p.vy * dt;
       const stepDist = Math.hypot(nextX - p.x, nextY - p.y);
 
-      // 1. Check solid obstacle hit along segment
       const obsHit = this.map.raycastObstacle(p.x, p.y, nextX, nextY);
       let bestT = obsHit ? obsHit.t : 1.01;
       let hitTarget = null;
 
-      // 2. Check combatant hit closer than obstacle
+      const hitPad = Math.max(1.5, (p.width || 3) * 0.45);
       for (const c of this.combatants) {
         if (!c.alive || c.id === p.ownerId) continue;
-        const t = segmentCircleIntersectT(p.x, p.y, nextX, nextY, c.x, c.y, c.radius + 2);
+        const t = segmentCircleIntersectT(p.x, p.y, nextX, nextY, c.x, c.y, c.radius + hitPad);
         if (t !== null && t < bestT) {
           bestT = t;
           hitTarget = c;
@@ -4819,7 +6008,7 @@ class BattleRoyaleGame {
           this._damageWall(obsHit.obj, p.damage, obsHit.x, obsHit.y);
         } else {
           const sparkCol = obsHit.type === 'tree' ? '#855834' : '#cbd5e1';
-          this.spawnParticles(obsHit.x, obsHit.y, sparkCol, 5, 110);
+          this.spawnParticles(obsHit.x, obsHit.y, sparkCol, 5, 105);
         }
         this.projectiles.splice(i, 1);
         continue;
@@ -4834,53 +6023,85 @@ class BattleRoyaleGame {
     }
   }
 
+  _updateVFX(dt) {
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      const pt = this.particles[i];
+      pt.age += dt;
+      if (pt.age >= pt.life) {
+        this.particles.splice(i, 1);
+      } else {
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.vx *= 0.92;
+        pt.vy *= 0.92;
+      }
+    }
+    for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
+      const ft = this.floatingTexts[i];
+      ft.age += dt;
+      ft.y -= 26 * dt;
+      if (ft.age >= ft.life) this.floatingTexts.splice(i, 1);
+    }
+  }
+
+  _updateCamera(dt) {
+    const focus = this.getFocusCombatant();
+    if (!focus) return;
+    let lookX = 0;
+    let lookY = 0;
+    if (!this.input.useTouchControls && this.state === 'playing' && focus.isPlayer) {
+      lookX = Math.max(-55, Math.min(55, (this.input.mouseX - this.renderer.width / 2) * 0.12));
+      lookY = Math.max(-42, Math.min(42, (this.input.mouseY - this.renderer.height / 2) * 0.12));
+    }
+    const targetCamX = focus.x + lookX - this.renderer.width / 2;
+    const targetCamY = focus.y + lookY - this.renderer.height / 2;
+    const lerp = 1 - Math.exp(-9 * dt);
+    this.camera.x += (targetCamX - this.camera.x) * lerp;
+    this.camera.y += (targetCamY - this.camera.y) * lerp;
+  }
+
   _syncHUD() {
     const alive = this.getAliveCombatants().length;
     this.ui.aliveCount.textContent = String(alive);
     this.ui.killCount.textContent = String(this.player ? this.player.kills : 0);
 
-    // Zone status badge
     const shrinking = this.zone.radius > this.zone.targetRadius + 3;
     const focus = this.getFocusCombatant();
     const inStorm = focus && Math.hypot(focus.x - this.zone.x, focus.y - this.zone.y) > this.zone.radius;
     if (inStorm) {
-      this.ui.zoneStatus.textContent = 'IN STORM!';
+      this.ui.zoneStatus.textContent = 'STORM';
       this.ui.zoneStatus.className = 'pill-value danger';
     } else if (shrinking) {
-      this.ui.zoneStatus.textContent = this.zone.delayTimer > 0 ? 'CLOSING SOON' : 'SHRINKING';
+      this.ui.zoneStatus.textContent = this.zone.delayTimer > 0 ? 'CLOSING' : 'SHRINKING';
       this.ui.zoneStatus.className = 'pill-value warn';
     } else {
-      this.ui.zoneStatus.textContent = `SAFE (${Math.round(this.zone.radius / 10)}m)`;
+      this.ui.zoneStatus.textContent = `${Math.round(this.zone.radius / 10)}m`;
       this.ui.zoneStatus.className = 'pill-value safe';
     }
 
     if (!this.player) return;
 
-    // HP bar
     const hpPct = Math.max(0, Math.min(100, (this.player.hp / this.player.maxHp) * 100));
     this.ui.hpFill.style.width = `${hpPct}%`;
-    this.ui.hpFill.style.background =
-      hpPct > 55 ? 'linear-gradient(90deg, #22c55e, #4ade80)' : hpPct > 28 ? '#f59e0b' : '#ef4444';
+    this.ui.hpFill.style.background = hpPct > 55 ? '#5ca64b' : hpPct > 28 ? '#e0b143' : '#d9534f';
     this.ui.hpText.textContent = `${Math.ceil(this.player.hp)} / ${this.player.maxHp}`;
 
-    // Reload / Heal progress bar
     if (this.player.healing) {
       const pct = Math.min(100, (this.player.healing.elapsed / this.player.healing.duration) * 100);
       this.ui.actionBar.classList.remove('hidden');
-      this.ui.actionLabel.textContent = `Using ${HEAL_ITEMS[this.player.healing.itemId].shortName}...`;
+      this.ui.actionLabel.textContent = HEAL_ITEMS[this.player.healing.itemId]?.shortName || 'Healing';
       this.ui.actionFill.style.width = `${pct}%`;
-      this.ui.actionFill.style.background = '#4ade80';
+      this.ui.actionFill.style.background = '#5ca64b';
     } else if (this.player.reloading) {
       const pct = Math.min(100, (this.player.reloading.elapsed / this.player.reloading.duration) * 100);
       this.ui.actionBar.classList.remove('hidden');
-      this.ui.actionLabel.textContent = 'Reloading...';
+      this.ui.actionLabel.textContent = 'Reloading';
       this.ui.actionFill.style.width = `${pct}%`;
-      this.ui.actionFill.style.background = '#fbbf24';
+      this.ui.actionFill.style.background = '#e0b143';
     } else {
       this.ui.actionBar.classList.add('hidden');
     }
 
-    // Weapon slots
     this.ui.slotPistol.classList.toggle('active', this.player.activeSlot === 'pistol');
     this.ui.slotKnife.classList.toggle('active', this.player.activeSlot === 'knife');
     this.ui.slotPrimary.classList.toggle('active', this.player.activeSlot === 'primary');
@@ -4894,30 +6115,26 @@ class BattleRoyaleGame {
       this.ui.slotPrimaryName.style.color = pw.color;
       this.ui.slotPrimaryAmmo.textContent = `${this.player.ammo.primary}/${pw.magSize}`;
     } else {
-      this.ui.slotPrimaryName.textContent = 'Drop Slot';
+      this.ui.slotPrimaryName.textContent = 'Empty';
       this.ui.slotPrimaryName.style.color = '';
-      this.ui.slotPrimaryAmmo.textContent = '—';
+      this.ui.slotPrimaryAmmo.textContent = '--';
     }
 
-    // Heal button state
     const healCount = this.player.heals.length;
     this.ui.healBadge.textContent = String(healCount);
     this.ui.healBtn.classList.toggle('disabled', healCount === 0 || this.player.hp >= this.player.maxHp - 1);
-    this.ui.healName.textContent =
-      healCount > 0 ? HEAL_ITEMS[this.player.heals[0]].shortName : 'Heal';
+    this.ui.healName.textContent = healCount > 0 ? HEAL_ITEMS[this.player.heals[0]].shortName : 'Heal';
 
-    // Reload button disabled if knife or full mag
     const w = this.player.activeWeapon;
     this.ui.reloadBtn.classList.toggle(
       'disabled',
       w.type !== 'ranged' || this.player.currentAmmo >= w.magSize || Boolean(this.player.reloading)
     );
 
-    // Context-sensitive Swap/Pickup button
     const swapItem = this.getNearbySwapLoot(this.player);
     if (swapItem) {
       this.ui.pickupBtn.classList.remove('hidden');
-      this.ui.pickupLabel.textContent = `Swap ${WEAPONS[swapItem.itemId].shortName}`;
+      this.ui.pickupLabel.textContent = WEAPONS[swapItem.itemId].shortName;
     } else {
       this.ui.pickupBtn.classList.add('hidden');
     }
