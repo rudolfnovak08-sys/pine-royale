@@ -575,10 +575,26 @@ body {
   color: #ede9dc;
 }
 
-.name-row {
+.name-field {
   display: flex;
-  gap: 6px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
   margin-bottom: 10px;
+  text-align: left;
+}
+
+.field-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a6b7a8;
+}
+
+.text-input.needs-name {
+  border-color: #e25c58;
+  box-shadow: 0 0 0 2px rgba(226, 92, 88, 0.25);
 }
 
 .text-input {
@@ -1055,8 +1071,9 @@ body {
         <button id="tab-friends" class="tab-btn" type="button">Play With Friends</button>
       </div>
 
-      <div class="name-row">
-        <input id="input-name" class="text-input" type="text" maxlength="14" placeholder="Your name" value="Ranger" />
+      <div class="name-field">
+        <label class="field-label" for="input-name">Your Name</label>
+        <input id="input-name" class="text-input" type="text" maxlength="14" autocomplete="off" placeholder="Enter your name..." value="" />
       </div>
 
       <div class="style-picker-row">
@@ -3509,10 +3526,21 @@ class Renderer {
         ctx.fillRect(-barW / 2, -c.radius - 14, barW * hpRatio, barH);
 
         if (!c.isPlayer) {
-          ctx.font = '600 11px system-ui, -apple-system, sans-serif';
+          const isRealFriend = !c.isBot;
+          ctx.font = isRealFriend
+            ? '800 11px system-ui, -apple-system, sans-serif'
+            : '600 10px system-ui, -apple-system, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillStyle = 'rgba(241, 245, 249, 0.9)';
-          ctx.fillText(c.name, 0, -c.radius - 19);
+          if (isRealFriend) {
+            const tw = ctx.measureText(c.name).width + 8;
+            ctx.fillStyle = 'rgba(20, 27, 21, 0.85)';
+            ctx.fillRect(-tw / 2, -c.radius - 30, tw, 13);
+            ctx.fillStyle = '#f6df98';
+            ctx.fillText(c.name, 0, -c.radius - 20);
+          } else {
+            ctx.fillStyle = 'rgba(237, 233, 220, 0.85)';
+            ctx.fillText(c.name, 0, -c.radius - 19);
+          }
         }
       }
 
@@ -4515,7 +4543,7 @@ class BattleRoyaleGame {
     this.dropTimer = 15;
     this.finalDuelTimer = 0;
     this.selectedStyleId = CHARACTER_STYLES[0].id;
-    this.playerName = 'Ranger';
+    this.playerName = this._loadSavedName();
 
     this.zone = this._createInitialZone();
     this.camera = { x: WORLD_SIZE / 2 - window.innerWidth / 2, y: WORLD_SIZE / 2 - window.innerHeight / 2 };
@@ -4548,6 +4576,9 @@ class BattleRoyaleGame {
 
     this._cacheUI();
     this._bindUI();
+    if (this.playerName) {
+      this.ui.inputName.value = this.playerName;
+    }
     this._initPreviewScene();
     this._checkInviteLink();
 
@@ -4625,9 +4656,12 @@ class BattleRoyaleGame {
     this.ui.tabFriends.addEventListener('click', () => this._switchLobbyTab('friends'));
 
     this.ui.inputName.addEventListener('input', () => {
-      this.playerName = this.ui.inputName.value.trim().slice(0, 14) || 'Ranger';
-      if (this.net.isHost) this.net.updateHostProfile(this.playerName, this.selectedStyleId);
-      else if (this.net.isClient) this.net.updateClientProfile(this.playerName, this.selectedStyleId);
+      const clean = this.ui.inputName.value.trim().slice(0, 14);
+      this.playerName = clean;
+      this._saveName(clean);
+      this.ui.inputName.classList.remove('needs-name');
+      if (this.net.isHost) this.net.updateHostProfile(clean || 'Host', this.selectedStyleId);
+      else if (this.net.isClient) this.net.updateClientProfile(clean || 'Friend', this.selectedStyleId);
     });
 
     this.ui.deployBtn.addEventListener('click', () => {
@@ -4639,14 +4673,16 @@ class BattleRoyaleGame {
     // Friends room buttons
     this.ui.btnHostRoom.addEventListener('click', () => {
       sound.unlock();
-      this.playerName = this.ui.inputName.value.trim().slice(0, 14) || 'Ranger';
-      this.net.hostRoom(this.playerName, this.selectedStyleId);
+      const name = this._requireFriendsName();
+      if (!name) return;
+      this.net.hostRoom(name, this.selectedStyleId);
     });
 
     this.ui.btnJoinRoom.addEventListener('click', () => {
       sound.unlock();
-      this.playerName = this.ui.inputName.value.trim().slice(0, 14) || 'Ranger';
-      this.net.joinRoom(this.ui.inputRoomCode.value, this.playerName, this.selectedStyleId);
+      const name = this._requireFriendsName();
+      if (!name) return;
+      this.net.joinRoom(this.ui.inputRoomCode.value, name, this.selectedStyleId);
     });
 
     this.ui.btnLeaveRoom.addEventListener('click', () => {
@@ -4675,6 +4711,12 @@ class BattleRoyaleGame {
     this.ui.btnStartFriends.addEventListener('click', () => {
       sound.unlock();
       if (!this.net.isHost) return;
+      const hostName = this.ui.inputName.value.trim().slice(0, 14);
+      if (hostName) {
+        this.playerName = hostName;
+        this._saveName(hostName);
+        this.net.updateHostProfile(hostName, this.selectedStyleId);
+      }
       this.startMatch(true);
     });
 
@@ -4767,6 +4809,35 @@ class BattleRoyaleGame {
     this._setControlMode('auto');
   }
 
+  _loadSavedName() {
+    try {
+      return (localStorage.getItem('pine_royale_name') || '').trim().slice(0, 14);
+    } catch (_) {
+      return '';
+    }
+  }
+
+  _saveName(name) {
+    try {
+      if (name) localStorage.setItem('pine_royale_name', name);
+      else localStorage.removeItem('pine_royale_name');
+    } catch (_) {}
+  }
+
+  _requireFriendsName() {
+    const clean = this.ui.inputName.value.trim().slice(0, 14);
+    if (!clean) {
+      this.ui.inputName.classList.add('needs-name');
+      this.ui.inputName.focus();
+      this._setNetStatus('Enter your name above first so friends know who you are.', true);
+      return null;
+    }
+    this.playerName = clean;
+    this._saveName(clean);
+    this.ui.inputName.classList.remove('needs-name');
+    return clean;
+  }
+
   _checkInviteLink() {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -4774,7 +4845,11 @@ class BattleRoyaleGame {
       if (room) {
         this._switchLobbyTab('friends');
         this.ui.inputRoomCode.value = room.toUpperCase().slice(0, 4);
-        this._setNetStatus(`Invite code ${this.ui.inputRoomCode.value} loaded — tap Join.`);
+        this._setNetStatus(
+          this.playerName
+            ? `Room ${this.ui.inputRoomCode.value} ready — tap Join.`
+            : `Enter your name above, then tap Join for room ${this.ui.inputRoomCode.value}.`
+        );
       }
     } catch (_) {}
   }
@@ -4939,7 +5014,13 @@ class BattleRoyaleGame {
     this.killFeed = [];
     this.ui.killFeed.innerHTML = '';
 
-    this.playerName = this.ui.inputName.value.trim().slice(0, 14) || 'Ranger';
+    const typedName = this.ui.inputName.value.trim().slice(0, 14);
+    const defaultStyleName = getStyleById(this.selectedStyleId).name;
+    this.playerName = typedName || defaultStyleName;
+    if (typedName) this._saveName(typedName);
+    if (isMultiplayerHost && this.net.isHost) {
+      this.net.updateHostProfile(this.playerName, this.selectedStyleId);
+    }
 
     // Build player roster (Human player + Friends if online + optional AI bots)
     const humanEntries = isMultiplayerHost
