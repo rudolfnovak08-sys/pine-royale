@@ -434,6 +434,13 @@ body {
 
 #stick-move-zone {
   left: max(12px, env(safe-area-inset-left));
+  width: 134px;
+  height: 134px;
+}
+
+#stick-move-thumb {
+  width: 50px;
+  height: 50px;
 }
 
 #stick-aim-zone {
@@ -886,9 +893,19 @@ body {
     bottom: max(12px, env(safe-area-inset-bottom));
   }
 
+  #stick-move-zone {
+    width: 120px;
+    height: 120px;
+  }
+
   .joystick-thumb {
     width: 38px;
     height: 38px;
+  }
+
+  #stick-move-thumb {
+    width: 46px;
+    height: 46px;
   }
 }
 
@@ -897,6 +914,17 @@ body {
     width: 92px;
     height: 92px;
     bottom: max(58px, calc(env(safe-area-inset-bottom) + 54px));
+  }
+
+  body.touch-mode #stick-move-zone {
+    width: 116px;
+    height: 116px;
+    bottom: max(54px, calc(env(safe-area-inset-bottom) + 50px));
+  }
+
+  body.touch-mode #stick-move-thumb {
+    width: 44px;
+    height: 44px;
   }
 
   body.touch-mode .hud-bottom {
@@ -1131,6 +1159,7 @@ body {
 
       <div class="btn-row">
         <button id="btn-play-again" class="primary-btn" type="button">Play Again</button>
+        <button id="btn-menu" class="secondary-btn" type="button">Menu</button>
         <button id="btn-spectate" class="secondary-btn" type="button">Watch</button>
       </div>
     </div>
@@ -2799,6 +2828,7 @@ class InputManager {
         stick.pointerId = e.pointerId;
         stick.originX = rect.left + rect.width / 2;
         stick.originY = rect.top + rect.height / 2;
+        stick.maxR = Math.max(36, rect.width * 0.42);
         this._updateStickPosition(stick, thumbEl, e.clientX, e.clientY, isAim, true);
       });
 
@@ -4576,6 +4606,7 @@ class BattleRoyaleGame {
       netStatus: document.getElementById('net-status'),
       deployBtn: document.getElementById('btn-deploy'),
       playAgainBtn: document.getElementById('btn-play-again'),
+      menuBtn: document.getElementById('btn-menu'),
       spectateBtn: document.getElementById('btn-spectate'),
       spectateBanner: document.getElementById('spectate-banner'),
       spectateName: document.getElementById('spectate-name'),
@@ -4656,6 +4687,10 @@ class BattleRoyaleGame {
       } else {
         this.startMatch(false);
       }
+    });
+
+    this.ui.menuBtn.addEventListener('click', () => {
+      this._returnToLobby();
     });
 
     this.ui.spectateRestartBtn.addEventListener('click', () => {
